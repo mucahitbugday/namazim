@@ -52,7 +52,9 @@ function getUmalquraFormatter(): Intl.DateTimeFormat | null {
         'en-u-ca-islamic-umalqura-nu-latn',
         { timeZone: 'UTC', year: 'numeric', month: 'numeric', day: 'numeric' },
       );
-      umalquraFormatter = formatter.resolvedOptions().calendar.startsWith('islamic')
+      umalquraFormatter = formatter
+        .resolvedOptions()
+        .calendar.startsWith('islamic')
         ? formatter
         : null;
     } catch {
@@ -66,13 +68,19 @@ function getUmalquraFormatter(): Intl.DateTimeFormat | null {
  * Cihazın Intl desteği varsa Umm al-Qura (resmî) takvimi kullanılır,
  * yoksa tablo hesabına düşülür.
  */
-function umalquraFromIntl(year: number, month: number, day: number): HijriDate | null {
+function umalquraFromIntl(
+  year: number,
+  month: number,
+  day: number,
+): HijriDate | null {
   const formatter = getUmalquraFormatter();
   if (!formatter) {
     return null;
   }
   try {
-    const parts = formatter.formatToParts(new Date(Date.UTC(year, month - 1, day)));
+    const parts = formatter.formatToParts(
+      new Date(Date.UTC(year, month - 1, day)),
+    );
     const get = (type: string) =>
       parseInt(parts.find(part => part.type === type)?.value ?? '', 10);
     const result = { year: get('year'), month: get('month'), day: get('day') };
@@ -89,7 +97,8 @@ export function toHijri(year: number, month: number, day: number): HijriDate {
   const key = `${year}-${month}-${day}`;
   let result = hijriCache.get(key);
   if (!result) {
-    result = umalquraFromIntl(year, month, day) ?? gregorianToHijri(year, month, day);
+    result =
+      umalquraFromIntl(year, month, day) ?? gregorianToHijri(year, month, day);
     hijriCache.set(key, result);
   }
   return result;

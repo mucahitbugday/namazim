@@ -4,7 +4,6 @@ import { IconProps } from './types';
 
 interface SpeakerIconProps extends IconProps {
   muted?: boolean;
-  flipped?: boolean;
 }
 
 export function SpeakerIcon({
@@ -12,16 +11,9 @@ export function SpeakerIcon({
   color = '#1DA8A4',
   strokeWidth = 1.6,
   muted = false,
-  flipped = false,
 }: SpeakerIconProps) {
   return (
-    <Svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      style={flipped ? { transform: [{ scaleX: -1 }] } : undefined}
-    >
+    <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
       <Path
         d="M3.5 9.2h3.2L12 5v14l-5.3-4.2H3.5z"
         stroke={color}

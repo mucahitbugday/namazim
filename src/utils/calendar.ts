@@ -19,7 +19,9 @@ export interface CalendarDay {
 const pad = (n: number) => String(n).padStart(2, '0');
 
 export function dayKey(date: Date): string {
-  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(
+    date.getDate(),
+  )}`;
 }
 
 /** Aynı takvim gününün öğle saati */
@@ -28,7 +30,12 @@ export function noonOf(date: Date): Date {
 }
 
 export function addDays(date: Date, days: number): Date {
-  return new Date(date.getFullYear(), date.getMonth(), date.getDate() + days, 12);
+  return new Date(
+    date.getFullYear(),
+    date.getMonth(),
+    date.getDate() + days,
+    12,
+  );
 }
 
 export function hijriOf(date: Date): HijriDate {
@@ -81,7 +88,11 @@ export function monthDays(view: CalendarView, date: Date): CalendarDay[] {
 }
 
 /** Önceki/sonraki ayın ilk günü */
-export function shiftMonth(view: CalendarView, date: Date, delta: 1 | -1): Date {
+export function shiftMonth(
+  view: CalendarView,
+  date: Date,
+  delta: 1 | -1,
+): Date {
   if (view === 'gregorian') {
     return new Date(date.getFullYear(), date.getMonth() + delta, 1, 12);
   }

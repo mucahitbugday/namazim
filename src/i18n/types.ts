@@ -1,3 +1,4 @@
+import type { ReligiousDayId } from '../religious/religiousDays';
 import { PrayerId } from '../types';
 
 export type Language = 'tr' | 'en';
@@ -15,7 +16,6 @@ export interface Translations {
   clock24h: boolean;
   prayers: Record<PrayerId, string>;
   hero: { remaining: string; now: string; next: (prayer: string) => string };
-  fasting: { suhoor: string; iftaar: string };
   date: { weekdays: string[]; months: string[]; hijriMonths: string[] };
   countries: Record<string, string>;
   location: {
@@ -52,5 +52,36 @@ export interface Translations {
     reminderTitle: (prayer: string, minutes: number) => string;
     reminderBody: (prayer: string, time: string) => string;
     toggleLabel: (prayer: string) => string;
+  };
+  calendar: {
+    title: string;
+    back: string;
+    gregorian: string;
+    hijri: string;
+    today: string;
+    day: string;
+    /** Pazar ile başlar (Date.getDay sırası) */
+    weekdaysShort: string[];
+    monthNames: string[];
+    monthsShort: string[];
+    prevWeek: string;
+    nextWeek: string;
+    prevMonth: string;
+    nextMonth: string;
+  };
+  religious: {
+    names: Record<ReligiousDayId, string>;
+    descriptions: Record<ReligiousDayId, string>;
+    nightLabel: string;
+    dayLabel: string;
+    feastDay: (name: string, day: number) => string;
+    today: (name: string) => string;
+    tonight: (name: string) => string;
+    tomorrow: (name: string) => string;
+    inDays: (days: number, name: string) => string;
+    details: string;
+    reminderToggle: string;
+    reminderHint: string;
+    notificationBody: string;
   };
 }

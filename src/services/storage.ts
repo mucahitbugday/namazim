@@ -54,6 +54,8 @@ function mergeSettings(v: unknown): AppSettings | null {
         ...n.perPrayer,
       },
       reminder: { ...DEFAULT_SETTINGS.notifications.reminder, ...n.reminder },
+      religiousDays:
+        n.religiousDays ?? DEFAULT_SETTINGS.notifications.religiousDays,
     },
   };
 }

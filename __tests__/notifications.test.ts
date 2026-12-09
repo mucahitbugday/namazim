@@ -68,7 +68,7 @@ describe('buildNotificationPlan', () => {
     const none = buildNotificationPlan({
       now,
       location: ISTANBUL,
-      preferences: prefs({ atTime: false }),
+      preferences: prefs({ atTime: false, religiousDays: false }),
       t: TRANSLATIONS.en,
     });
     expect(none).toEqual([]);

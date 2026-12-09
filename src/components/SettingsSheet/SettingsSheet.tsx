@@ -32,7 +32,8 @@ export function SettingsSheet({
 }: SettingsSheetProps) {
   const { settings, t, setLanguage, updateNotifications } = useSettings();
   const { atTime, reminder } = settings.notifications;
-  const anyEnabled = atTime || reminder.enabled;
+  const anyEnabled =
+    atTime || reminder.enabled || settings.notifications.religiousDays;
 
   const languageOptions: Array<{ value: LanguagePreference; label: string }> = [
     {
@@ -103,6 +104,13 @@ export function SettingsSheet({
             />
           ))}
         </View>
+        <SwitchRow
+          label={t.religious.reminderToggle}
+          hint={t.religious.reminderHint}
+          value={settings.notifications.religiousDays}
+          onValueChange={value => updateNotifications({ religiousDays: value })}
+          divider
+        />
       </Section>
 
       {(showPermissionWarning || showExactAlarmWarning) && (

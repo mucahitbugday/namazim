@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   ScrollView,
   StatusBar,
@@ -10,9 +10,12 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import {
   LocatingView,
   PrayerHero,
+  BannerItem,
   PrayerTimeRow,
+  ReligiousDayBanner,
+  ReligiousDaySheet,
+  SelectedReligiousEvent,
   SettingsSheet,
-  SuhoorIftarCard,
 } from '../../components';
 import { Translations } from '../../i18n';
 import { useLocation } from '../../hooks/useLocation';
@@ -20,12 +23,21 @@ import { useNotificationScheduler } from '../../hooks/useNotificationScheduler';
 import { usePrayerState } from '../../hooks/usePrayerState';
 import { PRAYERS } from '../../constants/prayers';
 import { arcProgress } from '../../components/PrayerHero/scenes';
+import {
+  eventName,
+  getReligiousEvents,
+  getUpcomingEvents,
+  ReligiousEvent,
+} from '../../religious';
 import { formatPlaceName } from '../../services/geocoding';
 import { openPermissionSettings } from '../../services/notifications';
 import { useSettings } from '../../settings';
 import { colors, spacing } from '../../theme';
 import { LocationStatus, UserLocation } from '../../types';
+import { dayKey, makeDay, noonOf } from '../../utils/calendar';
+import { formatDayLabel } from '../../utils/dateLabels';
 import { formatHijriDate } from '../../utils/hijri';
+import { MonthlyScreen } from '../MonthlyScreen';
 import {
   formatClock,
   formatCountdown,
@@ -83,6 +95,9 @@ function PrayerTimesView({
   const insets = useSafeAreaInsets();
   const { t, settings, togglePrayerNotification } = useSettings();
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [monthlyOpen, setMonthlyOpen] = useState(false);
+  const [religiousSheet, setReligiousSheet] =
+    useState<SelectedReligiousEvent | null>(null);
 
   const {
     now,
@@ -91,8 +106,6 @@ function PrayerTimesView({
     currentStartedAt,
     currentEndsAt,
     entries,
-    suhoor,
-    iftaar,
   } = usePrayerState(location);
   const notifications = useNotificationScheduler(location);
 
@@ -104,6 +117,41 @@ function PrayerTimesView({
   const clock = (date: Date) => formatClock(date, utcOffsetMinutes, t.clock24h);
   const place = formatPlaceName(location.city, location.countryCode, t);
   const heroHeight = Math.min(440, Math.max(380, height * 0.5));
+
+  // Bugünkü ve yaklaşan dini gün/geceler (gün değişince yeniden hesaplanır)
+  const todayKey = dayKey(now);
+  const religious = useMemo(() => {
+    const today = noonOf(new Date());
+    return {
+      today: getReligiousEvents(today).map(event => ({ event, date: today })),
+      upcoming: getUpcomingEvents(today).slice(0, 2),
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [todayKey]);
+
+  const openReligious = (event: ReligiousEvent, date: Date) =>
+    setReligiousSheet({ event, dateLabel: formatDayLabel(makeDay(date), t) });
+
+  const bannerItems: BannerItem[] = [
+    ...religious.today.map(({ event, date }) => ({
+      key: `today-${event.id}`,
+      text:
+        event.kind === 'night'
+          ? t.religious.tonight(eventName(event, t))
+          : t.religious.today(eventName(event, t)),
+      isToday: true,
+      onPress: () => openReligious(event, date),
+    })),
+    ...religious.upcoming.map(event => ({
+      key: `upcoming-${event.id}-${event.daysUntil}`,
+      text:
+        event.daysUntil === 1
+          ? t.religious.tomorrow(eventName(event, t))
+          : t.religious.inDays(event.daysUntil, eventName(event, t)),
+      isToday: false,
+      onPress: () => openReligious(event, event.date),
+    })),
+  ];
 
   // Güneş vakit içinde geçen süreye göre yay üzerinde ilerler
   const periodProgress =
@@ -139,11 +187,9 @@ function PrayerTimesView({
         />
 
         <View style={styles.content}>
-          <SuhoorIftarCard
-            suhoor={clock(suhoor)}
-            iftaar={clock(iftaar)}
-            suhoorLabel={t.fasting.suhoor}
-            iftaarLabel={t.fasting.iftaar}
+          <ReligiousDayBanner
+            items={bannerItems}
+            detailsLabel={t.religious.details}
           />
           <View style={styles.list}>
             {entries.map(entry => (
@@ -158,12 +204,25 @@ function PrayerTimesView({
                 notificationA11yLabel={t.notifications.toggleLabel(
                   t.prayers[entry.id],
                 )}
+                onPress={() => setMonthlyOpen(true)}
                 onToggleNotification={togglePrayerNotification}
               />
             ))}
           </View>
         </View>
       </ScrollView>
+
+      <MonthlyScreen
+        visible={monthlyOpen}
+        onClose={() => setMonthlyOpen(false)}
+        location={location}
+        placeName={place}
+      />
+
+      <ReligiousDaySheet
+        selected={religiousSheet}
+        onClose={() => setReligiousSheet(null)}
+      />
 
       <SettingsSheet
         visible={settingsOpen}
@@ -187,7 +246,6 @@ const styles = StyleSheet.create({
     paddingTop: spacing.xxl + spacing.sm,
   },
   list: {
-    marginTop: spacing.xl,
     gap: spacing.md,
   },
 });

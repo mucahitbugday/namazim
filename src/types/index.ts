@@ -46,7 +46,4 @@ export interface PrayerState {
   /** Mevcut vaktin bittiği an (= bir sonraki vaktin başlangıcı) */
   currentEndsAt: Date;
   entries: PrayerEntry[];
-  /** Oruç kartı için: sahur bitişi (imsak) ve iftar */
-  suhoor: Date;
-  iftaar: Date;
 }

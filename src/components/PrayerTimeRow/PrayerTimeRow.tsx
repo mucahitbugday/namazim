@@ -14,6 +14,8 @@ interface PrayerTimeRowProps {
   /** Aktif vakit rozeti, ör. "Şimdi" */
   activeLabel?: string;
   notificationA11yLabel?: string;
+  /** Satıra dokununca (ör. aylık vakitler ekranını aç) */
+  onPress?: () => void;
   onToggleNotification?: (id: PrayerId) => void;
 }
 
@@ -25,12 +27,21 @@ export function PrayerTimeRow({
   isActive = false,
   activeLabel,
   notificationA11yLabel,
+  onPress,
   onToggleNotification,
 }: PrayerTimeRowProps) {
   const tint = isActive ? colors.accent : colors.text;
 
   return (
-    <View style={[styles.row, isActive && styles.rowActive]}>
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="button"
+      style={({ pressed }) => [
+        styles.row,
+        isActive && styles.rowActive,
+        pressed && styles.rowPressed,
+      ]}
+    >
       <View style={styles.left}>
         <PrayerTimeIcon
           prayer={id}
@@ -63,7 +74,7 @@ export function PrayerTimeRow({
           />
         </Pressable>
       </View>
-    </View>
+    </Pressable>
   );
 }
 
@@ -83,6 +94,9 @@ const styles = StyleSheet.create({
     shadowRadius: 6,
     shadowOffset: { width: 0, height: 2 },
     elevation: 2,
+  },
+  rowPressed: {
+    opacity: 0.75,
   },
   rowActive: {
     backgroundColor: colors.white,

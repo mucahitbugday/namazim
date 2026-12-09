@@ -10,6 +10,8 @@ export interface NotificationPreferences {
   perPrayer: Record<PrayerId, boolean>;
   /** Vakitten önce hatırlatma */
   reminder: { enabled: boolean; minutesBefore: number };
+  /** Kandil ve bayramlardan bir gün önce akşam hatırlatma */
+  religiousDays: boolean;
 }
 
 export interface AppSettings {
@@ -29,5 +31,6 @@ export const DEFAULT_SETTINGS: AppSettings = {
       isha: true,
     },
     reminder: { enabled: false, minutesBefore: 15 },
+    religiousDays: true,
   },
 };

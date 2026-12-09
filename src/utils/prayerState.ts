@@ -51,7 +51,5 @@ export function computePrayerState(
     currentStartedAt,
     currentEndsAt,
     entries,
-    suhoor: today.fajr,
-    iftaar: today.maghrib,
   };
 }
