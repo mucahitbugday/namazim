@@ -6,6 +6,9 @@ buildscript {
         targetSdkVersion = 37
         ndkVersion = "28.2.13676358"
         kotlinVersion = "2.3.21"
+        // AsyncStorage v3, Room için KSP kullanıyor; kendi tablosunda Kotlin 2.3 için
+        // sürüm olmadığından eski KSP'ye düşüp derlemeyi bozuyordu.
+        kspVersion = "2.3.15"
     }
     repositories {
         google()
