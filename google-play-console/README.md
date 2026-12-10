@@ -87,7 +87,7 @@ npm run abb
 | Uygulama mı, oyun mu? | Uygulama |
 | Ücretsiz mi, ücretli mi? | Ücretsiz |
 
-Beyanları işaretleyip oluşturun. Paket adı ilk yüklemede `com.namazim` olarak sabitlenir ve sonradan değiştirilemez.
+Beyanları işaretleyip oluşturun. Paket adı ilk yüklemede `com.kunduzsoft.namazim` olarak sabitlenir ve sonradan değiştirilemez.
 
 ---
 
@@ -193,7 +193,7 @@ Bu adresi **Politika → Uygulama içeriği → Gizlilik politikası** alanına 
 
 ## Bilinmesi gerekenler
 
-- **Paket adı:** `com.namazim`. 10 Aralık 2026 itibarıyla Play'de bu adla yayında bir uygulama yok. Yine de başka bir geliştirici bu adı yayınlamadan ayırmışsa ilk yüklemede Play hata verir; o durumda `android/app/build.gradle` içindeki `applicationId`'yi değiştirmek gerekir (ör. `com.<adınız>.namazim`).
+- **Paket adı (uygulama kimliği):** `com.kunduzsoft.namazim`. `android/app/build.gradle` içindeki `applicationId` ve `namespace` ile Kotlin paketi (`android/app/src/main/java/com/kunduzsoft/namazim/`) bu adı kullanır. Play'e ilk yüklemeden sonra değiştirilemez; değiştirilirse Play bunu ayrı bir uygulama sayar.
 - **Tam zamanlı alarm izni (`SCHEDULE_EXACT_ALARM`):** Bildirim kütüphanesi bu izni ekliyor. Ayrı bir Play beyanı gerektirmez (beyan yalnızca `USE_EXACT_ALARM` için isteniyor). Android 14 ve üstünde izin varsayılan olarak kapalıdır; uygulama ayarlarda kullanıcıyı uyarıyor, izin verilmezse bildirimler birkaç dakika gecikebilir.
 - **Titreşim (`VIBRATE`):** Tesbihat sayacı hedefe ulaşınca kısa titreşim için. Beyan gerektirmez.
 - **Arka planda konum yok:** Uygulama yalnızca açıkken konum alır; Play'in arka plan konum beyanı gerekmez.

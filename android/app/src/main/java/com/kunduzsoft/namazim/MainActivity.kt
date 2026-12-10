@@ -1,4 +1,4 @@
-package com.namazim
+package com.kunduzsoft.namazim
 
 import com.facebook.react.ReactActivity
 import com.facebook.react.ReactActivityDelegate

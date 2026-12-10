@@ -60,7 +60,7 @@ react {
 def enableProguardInReleaseBuilds = false
 
 /**
- * Play Store yükleme anahtarı: `npm run key` ile oluşturulan
+ * Play Store yükleme anahtarı: `npm run keystore` ile oluşturulan
  * android/keystore.properties dosyasından okunur (git'e eklenmez).
  */
 def keystorePropertiesFile = rootProject.file("keystore.properties")
@@ -88,9 +88,9 @@ android {
     buildToolsVersion rootProject.ext.buildToolsVersion
     compileSdk rootProject.ext.compileSdkVersion
 
-    namespace "com.namazim"
+    namespace "com.kunduzsoft.namazim"
     defaultConfig {
-        applicationId "com.namazim"
+        applicationId "com.kunduzsoft.namazim"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         // Her Play Store yüklemesinde versionCode bir artırılmalı

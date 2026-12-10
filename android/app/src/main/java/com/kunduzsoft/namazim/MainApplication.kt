@@ -1,4 +1,4 @@
-package com.namazim
+package com.kunduzsoft.namazim
 
 import android.app.Application
 import com.facebook.react.PackageList

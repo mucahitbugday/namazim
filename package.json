@@ -10,10 +10,10 @@
     "test": "jest",
     "clean": "yarn cache clean",
     "aclean": "cd android && gradlew.bat clean",
-    "keystore": "cd android/app && if exist release-key.keystore (echo release-key.keystore already exists; refusing to overwrite. & exit /b 1) else keytool -genkeypair -v -storetype PKCS12 -keystore release-key.keystore -keyalg RSA -keysize 2048 -validity 10000 -dname \"CN=Namazım, OU=Mobile, O=KunduzSoft, L=Istanbul, ST=Istanbul, C=TR\"",
     "apk": "cd android && gradlew.bat assembleRelease && cd ..",
     "abb": "cd android && gradlew.bat bundleRelease && cd ..",
     "ins": "npm run apk && adb install -r android/app/build/outputs/apk/release/app-release.apk",
+    "keystore": "cd android/app && if exist release-key.keystore (echo release-key.keystore already exists; refusing to overwrite. & exit /b 1) else keytool -genkeypair -v -storetype PKCS12 -keystore release-key.keystore -keyalg RSA -keysize 2048 -validity 10000 -dname \"CN=Namazım, OU=Mobile, O=KunduzSoft, L=Istanbul, ST=Istanbul, C=TR\"",
     "reset": "cd android && gradlew.bat clean && cd .. && if exist android\\.gradle rmdir /s /q android\\.gradle && if exist android\\build rmdir /s /q android\\build && if exist android\\app\\build rmdir /s /q android\\app\\build"
   },
   "dependencies": {
