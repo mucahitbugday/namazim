@@ -47,7 +47,7 @@ import {
 
 /** Hero yüksekliği sınırları (durum çubuğu hariç) */
 const HERO_MIN = 300;
-const HERO_MAX = 440;
+const HERO_MAX = 500;
 const clamp = (value: number, min: number, max: number) =>
   Math.min(max, Math.max(min, value));
 
