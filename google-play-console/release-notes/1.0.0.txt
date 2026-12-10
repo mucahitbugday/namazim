@@ -1,16 +1,18 @@
 <tr-TR>
 Namazım'ın ilk sürümü:
-• İnternetsiz namaz vakitleri ve geri sayım
-• Vakit bildirimleri ve vakit öncesi hatırlatma
-• Birden fazla konum ekleme ve konumlar arasında geçiş
-• Kandil ve bayram hatırlatmaları
-• Haftalık ve aylık imsakiye
+• İnternetsiz namaz vakitleri, geri sayım ve vakit bildirimleri
+• Namaz Takibim: kıldığın vakitleri aylık takvimde işaretle
+• "Kıldın mı?" hatırlatması: vakit çıkınca tek dokunuşla işaretle
+• Oruç Takibim: tuttuğun oruçları takvimde işaretle
+• Tesbihatlar: namazdan sonra, sabah, akşam ve yatmadan önce zikirler; kendi zikirlerini ekle
+• Kandil ve bayram hatırlatmaları, aylık imsakiye, birden fazla konum
 </tr-TR>
 <en-US>
 First release of Namazim:
-• Offline prayer times with a countdown
-• Prayer notifications and reminders before prayer times
-• Add multiple locations and switch between them
-• Reminders for holy days and nights
-• Weekly and monthly timetable
+• Offline prayer times with a countdown and prayer notifications
+• Prayer Tracker: mark the prayers you performed on a monthly calendar
+• "Did you pray?" reminder: mark it with one tap when a prayer time ends
+• Fasting Tracker: mark the days you fasted
+• Tasbihat: dhikr for after prayer, morning, evening and before sleep; add your own
+• Holy day reminders, monthly timetable, multiple locations
 </en-US>

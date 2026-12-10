@@ -243,9 +243,9 @@ export const en: Translations = {
     tracker: 'Prayer Tracker',
     trackerHint: 'Mark the prayers you have performed',
     tesbihat: 'Tasbihat',
-    tesbihatHint: 'Dhikr after prayer, with a counter',
+    tesbihatHint: 'Daily dhikr and your own',
     fasting: 'Fasting Tracker',
-    fastingHint: 'Mark the days you have fasted',
+    fastingHint: 'Mark the days you have fasted',
     version: version => `Version ${version}`,
   },
   tracker: {

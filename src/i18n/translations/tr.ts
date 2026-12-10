@@ -243,9 +243,9 @@ export const tr: Translations = {
     tracker: 'Namaz Takibim',
     trackerHint: 'Kıldığın vakitleri işaretle',
     tesbihat: 'Tesbihatlar',
-    tesbihatHint: 'Namaz sonrası tesbihat ve zikirmatik',
+    tesbihatHint: 'Günlük zikirler ve kendi zikirlerin',
     fasting: 'Oruç Takibim',
-    fastingHint: 'Tuttuğun oruçları işaretle',
+    fastingHint: 'Tuttuğun oruçları işaretle',
     version: version => `Sürüm ${version}`,
   },
   tracker: {

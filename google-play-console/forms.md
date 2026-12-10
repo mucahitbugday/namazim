@@ -44,7 +44,7 @@ Beklenen sonuç: **IARC 3+ / PEGI 3 / Herkes**.
 |---|---|
 | Uygulamanız gerekli kullanıcı veri türlerinden herhangi birini topluyor veya paylaşıyor mu? | **Hayır** |
 
-Gerekçe (Play'in tanımına göre): Konum yalnızca cihaz üzerinde işlenir ve cihazdan dışarı gönderilmez. Google, *yalnızca cihazda işlenen ve sunucuya gönderilmeyen* verileri "toplanan veri" saymaz. Uygulamada analiz, çökme raporlama veya reklam SDK'sı yoktur.
+Gerekçe (Play'in tanımına göre): Konum yalnızca cihaz üzerinde işlenir ve cihazdan dışarı gönderilmez. Namaz/oruç takibi kayıtları ve kullanıcının eklediği zikirler de yalnızca cihazda (AsyncStorage) saklanır; sunucu yoktur ve Android yedeklemesi kapalıdır (`allowBackup="false"`). Google, *yalnızca cihazda işlenen ve sunucuya gönderilmeyen* verileri "toplanan veri" saymaz. Uygulamada analiz, çökme raporlama veya reklam SDK'sı yoktur.
 
 "Hayır" seçildiğinde şifreleme ve silme talebi soruları sorulmaz. Önizlemede "Veri toplanmıyor · Üçüncü taraflarla veri paylaşılmıyor" görünmelidir.
 
@@ -68,3 +68,4 @@ Ayrı bir beyan gerekmez:
 | `POST_NOTIFICATIONS` | Vakit bildirimleri | Gerekmez |
 | `SCHEDULE_EXACT_ALARM` | Bildirimlerin vaktinde gelmesi | Gerekmez (`USE_EXACT_ALARM` kullanılmıyor) |
 | `RECEIVE_BOOT_COMPLETED` | Telefon yeniden başlayınca bildirimleri yeniden kurmak | Gerekmez |
+| `VIBRATE` | Tesbihat sayacı hedefe ulaşınca kısa titreşim | Gerekmez |

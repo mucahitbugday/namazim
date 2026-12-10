@@ -1,4 +1,4 @@
-Namazim shows the prayer times for where you are in a calm, minimal design, and works without an internet connection.
+Namazim brings prayer times, a prayer and fasting tracker, tasbihat and your own dhikr together in one calm, minimal app. It works without an internet connection.
 
 Times are calculated on your phone from your location. In Türkiye the Diyanet method is used; in other countries the method commonly used there is selected automatically.
 
@@ -7,9 +7,28 @@ Times are calculated on your phone from your location. In Türkiye the Diyanet m
 • The scene on the home screen changes with the time of day: dawn at Fajr, bright daylight at noon, sunset at Maghrib and a starry night at Isha.
 • Gregorian and Hijri dates side by side.
 
+◆ PRAYER TRACKER
+• Mark the prayers you have performed with a single tap.
+• On the monthly calendar, five dots under each day show which prayers you performed, and you can see how many you performed this month.
+• A prayer whose time has not begun yet cannot be marked, so your record stays accurate.
+• Mark today's prayers right from the tracker card on the home screen.
+
+◆ "DID YOU PRAY?" REMINDER
+• When a prayer time ends, the app asks "Did you perform Fajr?" the next time you open it. Tap "Yes, I did" and it is added to your tracker.
+
+◆ FASTING TRACKER
+• Mark the days you fasted on the calendar with a single tap.
+• See how many days you fasted each month below the calendar.
+
+◆ TASBIHAT AND DHIKR COUNTER
+• Ready-made tasbihat and dhikr for after prayer, morning, evening and before sleep: Ayat al-Kursi, Subhanallah, Alhamdulillah, Allahu Akbar, al-Ikhlas, al-Falaq, an-Nas and more.
+• Each dhikr shows its Arabic text, transliteration and meaning.
+• A tap counter that vibrates when you reach the target and moves on to the next dhikr.
+• Add, edit or delete your own dhikr with its Arabic text, meaning and count. You can also change the count of the built-in ones.
+
 ◆ WORKS OFFLINE
 • Times are calculated on your device; no internet connection is needed.
-• Your last location is remembered so the app opens instantly. Your location is refreshed quietly in the background, so when you travel the times follow you.
+• Your last location is remembered so the app opens instantly. When you travel, the times follow you.
 
 ◆ MULTIPLE LOCATIONS
 • Tap the location name to add other cities and switch to the prayer times of your family's cities with one tap.
@@ -20,17 +39,17 @@ Times are calculated on your phone from your location. In Türkiye the Diyanet m
 • Optionally get a reminder 5 to 60 minutes before the prayer time.
 
 ◆ HOLY DAYS AND NIGHTS
-• Raghaib, Isra and Mi'raj, Bara'ah and Mawlid nights, Laylat al-Qadr, Eid al-Fitr, Eid al-Adha, the days of Arafah, the Islamic New Year and the Day of Ashura are marked in the calendar.
+• Raghaib, Isra and Mi'raj, Bara'ah and Mawlid nights, Laylat al-Qadr, Eid al-Fitr, Eid al-Adha, the days of Arafah, the Three Holy Months, the Islamic New Year and the Day of Ashura are marked in the calendar.
 • Get a reminder the evening before, and read a short description of each one in the app.
 
 ◆ MONTHLY TIMETABLE
-• Tap any prayer to open the weekly and monthly timetable.
+• Tap any prayer to open the monthly timetable.
 • View it by the Gregorian or Hijri calendar; follow suhoor and iftar times easily in Ramadan.
 
 ◆ YOUR PRIVACY
 • No account needed.
 • No ads.
-• Your location is used only to calculate prayer times and never leaves your device. No personal data is collected.
+• Your location, your prayer and fasting records and your dhikr are stored only on your device and are never sent to any server. No personal data is collected.
 
 ◆ TURKISH AND ENGLISH
 • The app follows your phone's language; you can change it in the settings.

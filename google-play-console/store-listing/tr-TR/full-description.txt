@@ -1,4 +1,4 @@
-Namazım, bulunduğunuz yerin namaz vakitlerini sade ve huzurlu bir tasarımla gösteren, internet bağlantısı gerektirmeyen bir namaz vakti uygulamasıdır.
+Namazım; namaz vakitlerini, namaz ve oruç takibini, tesbihat ve zikirlerinizi tek bir sade uygulamada toplar. İnternet bağlantısı gerektirmez.
 
 Vakitler doğrudan telefonunuzda, konumunuza göre hesaplanır. Türkiye için Diyanet hesaplama yöntemi kullanılır; diğer ülkelerde o ülkede yaygın olan yöntem otomatik olarak seçilir.
 
@@ -7,9 +7,28 @@ Vakitler doğrudan telefonunuzda, konumunuza göre hesaplanır. Türkiye için D
 • Ana ekrandaki manzara, günün vaktine göre renk değiştirir: imsakta şafak, öğlende aydınlık, akşamda gün batımı, yatsıda yıldızlı gece.
 • Miladi ve hicri tarih birlikte görünür.
 
+◆ NAMAZ TAKİBİM
+• Kıldığınız vakitleri tek dokunuşla işaretleyin.
+• Aylık takvimde her günün altındaki beş nokta, o gün hangi vakitleri kıldığınızı gösterir; ay sonunda kaç vakit kıldığınızı görürsünüz.
+• Vakti henüz girmemiş namazlar işaretlenemez, kayıtlarınız gerçeği yansıtır.
+• Ana ekrandaki takip kartından günün namazlarını menüye girmeden işaretleyebilirsiniz.
+
+◆ "KILDIN MI?" HATIRLATMASI
+• Bir vakit çıktığında uygulamayı açtığınızda "Sabah namazını kıldın mı?" diye sorar; "Evet, kıldım" demeniz yeterli, vakit takibinize işlenir.
+
+◆ ORUÇ TAKİBİM
+• Tuttuğunuz oruçları takvimde tek dokunuşla işaretleyin.
+• Her ay kaç gün oruç tuttuğunuz takvimin altında yazar.
+
+◆ TESBİHAT VE ZİKİRMATİK
+• Namazdan sonra, sabah, akşam ve yatmadan önce okunan tesbihat ve zikirler hazır gelir: Âyetel Kürsî, Sübhânallâh, Elhamdülillâh, Allâhü ekber, İhlâs, Felak, Nâs ve daha fazlası.
+• Her zikrin Arapçası, okunuşu ve anlamı yazılıdır.
+• Dokundukça sayan zikirmatik; hedefe ulaşınca titreşir ve bir sonraki zikre geçer.
+• Kendi zikirlerinizi Arapçası, anlamı ve okunma sayısıyla ekleyin, düzenleyin veya silin. Hazır zikirlerin okunma sayısını kendinize göre ayarlayabilirsiniz.
+
 ◆ İNTERNETSİZ ÇALIŞIR
 • Vakitler cihazınızda hesaplanır; internet bağlantısı gerekmez.
-• Son konumunuz kaydedilir, uygulama anında açılır. Konumunuz arka planda sessizce güncellenir; seyahat ettiğinizde vakitler kendiliğinden yeni yere göre hesaplanır.
+• Son konumunuz kaydedilir, uygulama anında açılır. Seyahat ettiğinizde vakitler kendiliğinden yeni yere göre hesaplanır.
 
 ◆ BİRDEN FAZLA KONUM
 • Konum adına dokunarak başka şehirler ekleyebilir, aileniz ve yakınlarınızın bulunduğu şehirlerin vakitlerine tek dokunuşla geçebilirsiniz.
@@ -20,17 +39,17 @@ Vakitler doğrudan telefonunuzda, konumunuza göre hesaplanır. Türkiye için D
 • İsterseniz vakitten 5 ile 60 dakika önce hatırlatma alın.
 
 ◆ KANDİL VE BAYRAMLAR
-• Regaib, Miraç, Berat ve Mevlid kandilleri, Kadir Gecesi, Ramazan ve Kurban bayramları, arefe günleri, Hicri Yılbaşı ve Aşure Günü takvimde işaretlidir.
+• Regaib, Miraç, Berat ve Mevlid kandilleri, Kadir Gecesi, Ramazan ve Kurban bayramları, arefe günleri, Üç Aylar, Hicri Yılbaşı ve Aşure Günü takvimde işaretlidir.
 • Önemli gün ve gecelerden bir gün önce akşam hatırlatma alırsınız; her birinin kısa açıklamasını uygulamada okuyabilirsiniz.
 
 ◆ AYLIK İMSAKİYE
-• Herhangi bir vakte dokunarak haftalık ve aylık vakit çizelgesini açın.
+• Herhangi bir vakte dokunarak aylık vakit çizelgesini açın.
 • Miladi veya hicri takvime göre görüntüleyin; Ramazan'da sahur ve iftar saatlerini kolayca takip edin.
 
 ◆ GİZLİLİĞİNİZE SAYGI
 • Hesap açmanız gerekmez.
 • Reklam yoktur.
-• Konumunuz yalnızca vakitleri hesaplamak için kullanılır ve cihazınızdan dışarı gönderilmez. Hiçbir kişisel veri toplanmaz.
+• Konumunuz, namaz ve oruç kayıtlarınız ve zikirleriniz yalnızca cihazınızda saklanır, hiçbir sunucuya gönderilmez. Hiçbir kişisel veri toplanmaz.
 
 ◆ TÜRKÇE VE İNGİLİZCE
 • Uygulama telefonunuzun dilini otomatik kullanır; ayarlardan değiştirebilirsiniz.
