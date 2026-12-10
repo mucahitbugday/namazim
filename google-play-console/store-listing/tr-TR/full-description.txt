@@ -1,0 +1,38 @@
+Namazım, bulunduğunuz yerin namaz vakitlerini sade ve huzurlu bir tasarımla gösteren, internet bağlantısı gerektirmeyen bir namaz vakti uygulamasıdır.
+
+Vakitler doğrudan telefonunuzda, konumunuza göre hesaplanır. Türkiye için Diyanet hesaplama yöntemi kullanılır; diğer ülkelerde o ülkede yaygın olan yöntem otomatik olarak seçilir.
+
+◆ BİR BAKIŞTA VAKİT
+• İçinde bulunduğunuz vakit ve bir sonraki vakte kalan süre büyük bir geri sayımla gösterilir.
+• Ana ekrandaki manzara, günün vaktine göre renk değiştirir: imsakta şafak, öğlende aydınlık, akşamda gün batımı, yatsıda yıldızlı gece.
+• Miladi ve hicri tarih birlikte görünür.
+
+◆ İNTERNETSİZ ÇALIŞIR
+• Vakitler cihazınızda hesaplanır; internet bağlantısı gerekmez.
+• Son konumunuz kaydedilir, uygulama anında açılır. Konumunuz arka planda sessizce güncellenir; seyahat ettiğinizde vakitler kendiliğinden yeni yere göre hesaplanır.
+
+◆ BİRDEN FAZLA KONUM
+• Konum adına dokunarak başka şehirler ekleyebilir, aileniz ve yakınlarınızın bulunduğu şehirlerin vakitlerine tek dokunuşla geçebilirsiniz.
+• Şehir araması Türkçe karakter gerektirmez: "sanliurfa" yazmanız yeterli.
+
+◆ VAKİT BİLDİRİMLERİ
+• Vakit girdiğinde bildirim alın; hangi vakitlerin bildirileceğini ana ekrandaki hoparlör simgesiyle seçin.
+• İsterseniz vakitten 5 ile 60 dakika önce hatırlatma alın.
+
+◆ KANDİL VE BAYRAMLAR
+• Regaib, Miraç, Berat ve Mevlid kandilleri, Kadir Gecesi, Ramazan ve Kurban bayramları, arefe günleri, Hicri Yılbaşı ve Aşure Günü takvimde işaretlidir.
+• Önemli gün ve gecelerden bir gün önce akşam hatırlatma alırsınız; her birinin kısa açıklamasını uygulamada okuyabilirsiniz.
+
+◆ AYLIK İMSAKİYE
+• Herhangi bir vakte dokunarak haftalık ve aylık vakit çizelgesini açın.
+• Miladi veya hicri takvime göre görüntüleyin; Ramazan'da sahur ve iftar saatlerini kolayca takip edin.
+
+◆ GİZLİLİĞİNİZE SAYGI
+• Hesap açmanız gerekmez.
+• Reklam yoktur.
+• Konumunuz yalnızca vakitleri hesaplamak için kullanılır ve cihazınızdan dışarı gönderilmez. Hiçbir kişisel veri toplanmaz.
+
+◆ TÜRKÇE VE İNGİLİZCE
+• Uygulama telefonunuzun dilini otomatik kullanır; ayarlardan değiştirebilirsiniz.
+
+Namazınızı vaktinde kılmanıza yardımcı olması dileğiyle.

@@ -33,6 +33,8 @@ local.properties
 .cxx/
 *.keystore
 !debug.keystore
+# Play Store yükleme anahtarı şifreleri (npm run key)
+android/keystore.properties
 .kotlin/
 
 # node.js
@@ -73,3 +75,6 @@ yarn-error.log
 !.yarn/releases
 !.yarn/sdks
 !.yarn/versions
+
+# Play Store paketleri (npm run bundle)
+google-play-console/release/

@@ -1,0 +1,16 @@
+<tr-TR>
+Namazım'ın ilk sürümü:
+• İnternetsiz namaz vakitleri ve geri sayım
+• Vakit bildirimleri ve vakit öncesi hatırlatma
+• Birden fazla konum ekleme ve konumlar arasında geçiş
+• Kandil ve bayram hatırlatmaları
+• Haftalık ve aylık imsakiye
+</tr-TR>
+<en-US>
+First release of Namazim:
+• Offline prayer times with a countdown
+• Prayer notifications and reminders before prayer times
+• Add multiple locations and switch between them
+• Reminders for holy days and nights
+• Weekly and monthly timetable
+</en-US>

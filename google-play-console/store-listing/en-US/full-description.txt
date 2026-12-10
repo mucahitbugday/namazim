@@ -1,0 +1,36 @@
+Namazim shows the prayer times for where you are in a calm, minimal design, and works without an internet connection.
+
+Times are calculated on your phone from your location. In Türkiye the Diyanet method is used; in other countries the method commonly used there is selected automatically.
+
+◆ PRAYER TIMES AT A GLANCE
+• The current prayer and a large countdown to the next one.
+• The scene on the home screen changes with the time of day: dawn at Fajr, bright daylight at noon, sunset at Maghrib and a starry night at Isha.
+• Gregorian and Hijri dates side by side.
+
+◆ WORKS OFFLINE
+• Times are calculated on your device; no internet connection is needed.
+• Your last location is remembered so the app opens instantly. Your location is refreshed quietly in the background, so when you travel the times follow you.
+
+◆ MULTIPLE LOCATIONS
+• Tap the location name to add other cities and switch to the prayer times of your family's cities with one tap.
+• City search ignores accents and diacritics.
+
+◆ PRAYER NOTIFICATIONS
+• Get notified when each prayer time begins; choose which prayers with the speaker icon on the home screen.
+• Optionally get a reminder 5 to 60 minutes before the prayer time.
+
+◆ HOLY DAYS AND NIGHTS
+• Raghaib, Isra and Mi'raj, Bara'ah and Mawlid nights, Laylat al-Qadr, Eid al-Fitr, Eid al-Adha, the days of Arafah, the Islamic New Year and the Day of Ashura are marked in the calendar.
+• Get a reminder the evening before, and read a short description of each one in the app.
+
+◆ MONTHLY TIMETABLE
+• Tap any prayer to open the weekly and monthly timetable.
+• View it by the Gregorian or Hijri calendar; follow suhoor and iftar times easily in Ramadan.
+
+◆ YOUR PRIVACY
+• No account needed.
+• No ads.
+• Your location is used only to calculate prayer times and never leaves your device. No personal data is collected.
+
+◆ TURKISH AND ENGLISH
+• The app follows your phone's language; you can change it in the settings.
