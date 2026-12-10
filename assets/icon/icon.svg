@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <!-- Yatsı paletinden yumuşak turkuaz gökyüzü -->
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1E6F78"/>
+      <stop offset="0.55" stop-color="#2FA3A3"/>
+      <stop offset="1" stop-color="#8FD3CF"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.28"/>
+      <stop offset="0.6" stop-color="#FFFFFF" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="moon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFBEA"/>
+      <stop offset="1" stop-color="#F3E7BE"/>
+    </linearGradient>
+    <mask id="crescent">
+      <rect width="1024" height="1024" fill="#000"/>
+      <circle cx="500" cy="440" r="200" fill="#fff"/>
+      <circle cx="580" cy="392" r="172" fill="#000"/>
+    </mask>
+  </defs>
+
+  <!-- Arka plan -->
+  <rect width="1024" height="1024" fill="url(#sky)"/>
+
+  <!-- Yumuşak hale (geri sayım halkasını anımsatır) -->
+  <circle cx="512" cy="440" r="340" fill="url(#halo)"/>
+  <circle cx="512" cy="440" r="270" fill="none" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="6"/>
+
+  <!-- Hilal -->
+  <rect width="1024" height="1024" fill="url(#moon)" mask="url(#crescent)"/>
+
+  <!-- Küçük yıldız -->
+  <path d="M640 400 C646 438 654 446 692 452 C654 458 646 466 640 504 C634 466 626 458 588 452 C626 446 634 438 640 400 Z" fill="#FFFBEA"/>
+
+  <!-- Yumuşak dağ katmanları -->
+  <path d="M0 820 C120 760 210 745 320 780 C430 815 500 750 620 742 C740 734 830 790 1024 765 L1024 1024 L0 1024 Z"
+        fill="#FFFFFF" fill-opacity="0.16"/>
+  <path d="M0 895 C140 845 260 835 380 870 C500 905 600 855 720 845 C840 835 930 880 1024 862 L1024 1024 L0 1024 Z"
+        fill="#FFFFFF" fill-opacity="0.22"/>
+</svg>
