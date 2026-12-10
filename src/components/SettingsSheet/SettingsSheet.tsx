@@ -127,7 +127,7 @@ export function SettingsSheet({
           onValueChange={value => updateNotifications({ religiousDays: value })}
           divider
         />
-        <Pressable
+        {/* <Pressable
           onPress={sendTest}
           accessibilityRole="button"
           style={({ pressed }) => [
@@ -148,7 +148,7 @@ export function SettingsSheet({
                 : t.settings.testNotificationHint}
             </Text>
           </View>
-        </Pressable>
+        </Pressable> */}
       </Section>
 
       {(showPermissionWarning || showExactAlarmWarning) && (
