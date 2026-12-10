@@ -6,6 +6,7 @@ import notifee, {
   TriggerType,
 } from 'react-native-notify-kit';
 import { Platform } from 'react-native';
+import { colors } from '../theme';
 import { Translations } from '../i18n/types';
 import { CHANNELS, PlannedNotification } from './notificationPlan';
 
@@ -87,7 +88,8 @@ export async function sendTestNotification(
     body: t.notifications.testBody,
     android: {
       channelId: CHANNELS.prayer,
-      smallIcon: 'ic_launcher',
+      smallIcon: 'ic_notification',
+      color: colors.accent,
       pressAction: { id: 'default' },
     },
     ios: { sound: 'default' },
@@ -113,7 +115,8 @@ export async function applyNotificationPlan(
         body: item.body,
         android: {
           channelId: item.channelId,
-          smallIcon: 'ic_launcher',
+          smallIcon: 'ic_notification',
+          color: colors.accent,
           pressAction: { id: 'default' },
         },
         ios: { sound: 'default' },

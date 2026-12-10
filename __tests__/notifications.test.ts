@@ -111,7 +111,10 @@ describe('sendTestNotification', () => {
     expect(notifee.displayNotification).toHaveBeenCalledWith(
       expect.objectContaining({
         title: TRANSLATIONS.tr.notifications.testTitle,
-        android: expect.objectContaining({ channelId: 'prayer-times' }),
+        android: expect.objectContaining({
+          channelId: 'prayer-times',
+          smallIcon: 'ic_notification',
+        }),
       }),
     );
   });
