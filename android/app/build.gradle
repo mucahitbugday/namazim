@@ -97,6 +97,15 @@ android {
         versionCode 1
         versionName "1.0.0"
     }
+        // Her mimari için ayrı APK üret (tek büyük universal APK yerine)
+    splits {
+        abi {
+            reset()
+            enable true
+            universalApk false
+            include "armeabi-v7a", "arm64-v8a", "x86", "x86_64"
+        }
+    }
     signingConfigs {
         debug {
             storeFile file('debug.keystore')
