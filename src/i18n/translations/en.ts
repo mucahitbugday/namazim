@@ -179,6 +179,9 @@ export const en: Translations = {
     exactAlarmOff:
       'Exact alarm permission is off; notifications may be a few minutes late.',
     openSettings: 'Open permission settings',
+    testNotification: 'Send test notification',
+    testNotificationHint: 'See how notifications look on your phone.',
+    testNotificationSent: 'Test notification sent',
   },
   notifications: {
     channelPrayer: 'Prayer times',
@@ -188,6 +191,8 @@ export const en: Translations = {
     reminderTitle: (prayer, minutes) => `${minutes} min until ${prayer}`,
     reminderBody: (prayer, time) => `${prayer} begins at ${time}.`,
     toggleLabel: prayer => `${prayer} notification`,
+    testTitle: 'Namazim test notification',
+    testBody: 'Notifications are working. You will get one like this when a prayer time begins.',
   },
   calendar: {
     title: 'Prayer Times',

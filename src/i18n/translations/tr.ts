@@ -179,6 +179,9 @@ export const tr: Translations = {
     exactAlarmOff:
       'Tam zamanlı alarm izni kapalı; bildirimler birkaç dakika gecikebilir.',
     openSettings: 'İzin ayarlarını aç',
+    testNotification: 'Test bildirimi gönder',
+    testNotificationHint: 'Bildirimlerin telefonunuzda nasıl göründüğünü deneyin.',
+    testNotificationSent: 'Test bildirimi gönderildi',
   },
   notifications: {
     channelPrayer: 'Namaz vakitleri',
@@ -188,6 +191,8 @@ export const tr: Translations = {
     reminderTitle: (prayer, minutes) => `${prayer} vaktine ${minutes} dk kaldı`,
     reminderBody: (prayer, time) => `${prayer} vakti: ${time}`,
     toggleLabel: prayer => `${prayer} bildirimi`,
+    testTitle: 'Namazım test bildirimi',
+    testBody: 'Bildirimler çalışıyor. Vakit girdiğinde böyle bir bildirim alacaksınız.',
   },
   calendar: {
     title: 'Namaz Vakitleri',

@@ -65,6 +65,9 @@ export interface Translations {
     permissionDenied: string;
     exactAlarmOff: string;
     openSettings: string;
+    testNotification: string;
+    testNotificationHint: string;
+    testNotificationSent: string;
   };
   notifications: {
     channelPrayer: string;
@@ -74,6 +77,8 @@ export interface Translations {
     reminderTitle: (prayer: string, minutes: number) => string;
     reminderBody: (prayer: string, time: string) => string;
     toggleLabel: (prayer: string) => string;
+    testTitle: string;
+    testBody: string;
   };
   calendar: {
     title: string;

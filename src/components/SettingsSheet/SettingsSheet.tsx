@@ -1,4 +1,4 @@
-import React, { ReactNode } from 'react';
+import React, { ReactNode, useEffect, useState } from 'react';
 import {
   Platform,
   Pressable,
@@ -12,7 +12,10 @@ import {
   LanguagePreference,
   TRANSLATIONS,
 } from '../../i18n';
-import { NotificationStatus } from '../../services/notifications';
+import {
+  NotificationStatus,
+  sendTestNotification,
+} from '../../services/notifications';
 import { REMINDER_OPTIONS, useSettings } from '../../settings';
 import { colors, radius, spacing, typography } from '../../theme';
 import { BottomSheet } from '../BottomSheet';
@@ -32,6 +35,19 @@ export function SettingsSheet({
 }: SettingsSheetProps) {
   const { settings, t, setLanguage, updateNotifications } = useSettings();
   const { atTime, reminder } = settings.notifications;
+  const [testResult, setTestResult] = useState<'sent' | 'denied' | null>(null);
+
+  useEffect(() => {
+    if (!visible) {
+      setTestResult(null);
+    }
+  }, [visible]);
+
+  const sendTest = async () => {
+    const status = await sendTestNotification(t);
+    setTestResult(status.permission === 'denied' ? 'denied' : 'sent');
+  };
+
   const anyEnabled =
     atTime || reminder.enabled || settings.notifications.religiousDays;
 
@@ -111,6 +127,28 @@ export function SettingsSheet({
           onValueChange={value => updateNotifications({ religiousDays: value })}
           divider
         />
+        <Pressable
+          onPress={sendTest}
+          accessibilityRole="button"
+          style={({ pressed }) => [
+            styles.row,
+            styles.divider,
+            pressed && styles.pressed,
+          ]}
+        >
+          <View style={styles.rowText}>
+            <Text style={styles.actionLabel}>
+              {t.settings.testNotification}
+            </Text>
+            <Text style={styles.hint}>
+              {testResult === 'sent'
+                ? t.settings.testNotificationSent
+                : testResult === 'denied'
+                ? t.settings.permissionDenied
+                : t.settings.testNotificationHint}
+            </Text>
+          </View>
+        </Pressable>
       </Section>
 
       {(showPermissionWarning || showExactAlarmWarning) && (
@@ -260,6 +298,14 @@ const styles = StyleSheet.create({
   rowLabel: {
     ...typography.body,
     color: colors.text,
+  },
+  actionLabel: {
+    ...typography.body,
+    color: colors.accent,
+    fontWeight: '600',
+  },
+  pressed: {
+    opacity: 0.6,
   },
   rowLabelSelected: {
     color: colors.accent,

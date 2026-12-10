@@ -69,6 +69,32 @@ async function ensureChannels(t: Translations) {
   });
 }
 
+/**
+ * Vakit bildirimiyle aynı kanaldan hemen bir deneme bildirimi gösterir.
+ * İzin henüz sorulmadıysa önce sorar; izin yoksa bildirim gönderilmez.
+ */
+export async function sendTestNotification(
+  t: Translations,
+): Promise<NotificationStatus> {
+  const status = await requestNotificationPermission();
+  if (status.permission === 'denied') {
+    return status;
+  }
+  await ensureChannels(t);
+  await notifee.displayNotification({
+    id: 'test',
+    title: t.notifications.testTitle,
+    body: t.notifications.testBody,
+    android: {
+      channelId: CHANNELS.prayer,
+      smallIcon: 'ic_launcher',
+      pressAction: { id: 'default' },
+    },
+    ios: { sound: 'default' },
+  });
+  return status;
+}
+
 /** Önceki planı iptal edip yenisini kurar */
 export async function applyNotificationPlan(
   plan: PlannedNotification[],

@@ -97,3 +97,31 @@ describe('device language', () => {
     expect(getDeviceLanguage(locale)).toBe(expected);
   });
 });
+
+describe('sendTestNotification', () => {
+  const notifee = require('react-native-notify-kit').default;
+  const { AuthorizationStatus } = require('react-native-notify-kit');
+  const { sendTestNotification } = require('../src/services/notifications');
+
+  beforeEach(() => jest.clearAllMocks());
+
+  it('shows a notification right away on the prayer channel', async () => {
+    const status = await sendTestNotification(TRANSLATIONS.tr);
+    expect(status.permission).toBe('granted');
+    expect(notifee.displayNotification).toHaveBeenCalledWith(
+      expect.objectContaining({
+        title: TRANSLATIONS.tr.notifications.testTitle,
+        android: expect.objectContaining({ channelId: 'prayer-times' }),
+      }),
+    );
+  });
+
+  it('does not send when permission is denied', async () => {
+    notifee.requestPermission.mockResolvedValueOnce({
+      authorizationStatus: AuthorizationStatus.DENIED,
+    });
+    const status = await sendTestNotification(TRANSLATIONS.tr);
+    expect(status.permission).toBe('denied');
+    expect(notifee.displayNotification).not.toHaveBeenCalled();
+  });
+});
