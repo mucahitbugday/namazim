@@ -9,6 +9,7 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import {
   LocatingView,
+  LocationSheet,
   PrayerHero,
   BannerItem,
   PrayerTimeRow,
@@ -45,56 +46,50 @@ import {
 } from '../../utils/time';
 
 export function HomeScreen() {
-  const { location, status, refresh } = useLocation();
+  const locations = useLocation();
 
-  if (!location) {
+  if (!locations.location) {
     return <LocatingView />;
   }
   return (
-    <PrayerTimesView
-      location={location}
-      status={status}
-      onRefreshLocation={refresh}
-    />
+    <PrayerTimesView location={locations.location} locations={locations} />
   );
 }
 
-/** Konum durumu, başlıktaki şehir adının altında küçük bir satır olarak gösterilir */
+/**
+ * Konum arka planda sessizce güncellenir; başlıkta yalnızca hiç gerçek konum
+ * alınamadığında (varsayılan konum) kullanıcının yapabileceği bir şey gösterilir.
+ */
 function locationSubtitle(
   location: UserLocation,
   status: LocationStatus,
   t: Translations,
 ) {
-  const isDefault = location.source === 'default';
+  if (location.source !== 'default') {
+    return undefined;
+  }
   switch (status) {
-    case 'locating':
-      return t.location.updating;
     case 'denied':
-      return isDefault ? t.location.deniedDefault : t.location.deniedCached;
+      return t.location.deniedDefault;
     case 'unavailable':
-      return isDefault
-        ? t.location.unavailableDefault
-        : t.location.unavailableCached;
-    case 'ready':
+      return t.location.unavailableDefault;
+    default:
       return undefined;
   }
 }
 
 interface PrayerTimesViewProps {
   location: UserLocation;
-  status: LocationStatus;
-  onRefreshLocation: () => void;
+  locations: ReturnType<typeof useLocation>;
 }
 
-function PrayerTimesView({
-  location,
-  status,
-  onRefreshLocation,
-}: PrayerTimesViewProps) {
+function PrayerTimesView({ location, locations }: PrayerTimesViewProps) {
+  const { status } = locations;
   const { height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const { t, settings, togglePrayerNotification } = useSettings();
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [locationsOpen, setLocationsOpen] = useState(false);
   const [monthlyOpen, setMonthlyOpen] = useState(false);
   const [religiousSheet, setReligiousSheet] =
     useState<SelectedReligiousEvent | null>(null);
@@ -178,7 +173,7 @@ function PrayerTimesView({
             subtitle: locationSubtitle(location, status, t),
             locationA11yLabel: t.location.refreshHint(place),
             settingsA11yLabel: t.settings.open,
-            onPressLocation: onRefreshLocation,
+            onPressLocation: () => setLocationsOpen(true),
             onPressSettings: () => setSettingsOpen(true),
           }}
           gregorianDate={formatGregorianDate(now, utcOffsetMinutes, t)}
@@ -222,6 +217,18 @@ function PrayerTimesView({
       <ReligiousDaySheet
         selected={religiousSheet}
         onClose={() => setReligiousSheet(null)}
+      />
+
+      <LocationSheet
+        visible={locationsOpen}
+        onClose={() => setLocationsOpen(false)}
+        gpsLocation={locations.gpsLocation}
+        status={status}
+        places={locations.places}
+        selectedId={locations.selectedId}
+        onSelect={locations.select}
+        onAdd={locations.addPlace}
+        onRemove={locations.removePlace}
       />
 
       <SettingsSheet

@@ -16,13 +16,28 @@ export interface PrayerLocation extends GeoPoint {
   countryCode: string;
 }
 
-export type LocationSource = 'gps' | 'cache' | 'default';
+/** manual: kullanıcının listeden seçtiği kayıtlı konum */
+export type LocationSource = 'gps' | 'cache' | 'default' | 'manual';
 
 export interface UserLocation extends PrayerLocation {
   city: string;
   source: LocationSource;
   /** Konumun alındığı an (ms) */
   updatedAt: number;
+}
+
+/** Kullanıcının eklediği konum (şehir listesinden) */
+export interface SavedPlace extends City {
+  id: string;
+}
+
+/** Bulunulan konum (GPS) seçiliyken kullanılan kimlik */
+export const CURRENT_PLACE_ID = 'current';
+
+export interface PlacesState {
+  /** CURRENT_PLACE_ID veya kayıtlı konumun id'si */
+  selectedId: string;
+  saved: SavedPlace[];
 }
 
 /** locating: konum aranıyor; denied: izin yok; unavailable: GPS sinyali/servisi yok */

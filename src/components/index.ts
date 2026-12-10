@@ -6,6 +6,7 @@ export * from './icons';
 export * from './LocatingView';
 export * from './BottomSheet';
 export * from './SettingsSheet';
+export * from './LocationSheet';
 export * from './SegmentedControl';
 export * from './Calendar';
 export * from './ReligiousDaySheet';

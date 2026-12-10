@@ -28,6 +28,22 @@ export interface Translations {
     unavailableCached: string;
     refreshHint: (place: string) => string;
   };
+  places: {
+    title: string;
+    current: string;
+    currentHint: (place: string) => string;
+    locating: string;
+    denied: string;
+    unavailable: string;
+    saved: string;
+    empty: string;
+    add: string;
+    addTitle: string;
+    back: string;
+    searchPlaceholder: string;
+    noResults: string;
+    remove: (place: string) => string;
+  };
   settings: {
     title: string;
     open: string;

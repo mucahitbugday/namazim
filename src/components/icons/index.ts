@@ -6,3 +6,4 @@ export * from './SpeakerIcon';
 export * from './PrayerTimeIcon';
 export * from './ChevronIcon';
 export * from './CrescentIcon';
+export * from './PlaceIcons';

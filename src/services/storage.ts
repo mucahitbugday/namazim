@@ -1,10 +1,16 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { AppSettings, DEFAULT_SETTINGS } from '../settings/types';
-import { UserLocation } from '../types';
+import {
+  CURRENT_PLACE_ID,
+  PlacesState,
+  SavedPlace,
+  UserLocation,
+} from '../types';
 
 const KEYS = {
   location: '@namazim/location',
   settings: '@namazim/settings',
+  places: '@namazim/places',
 } as const;
 
 async function readJson(key: string): Promise<unknown> {
@@ -35,6 +41,33 @@ const isLocation = (v: unknown): v is UserLocation => {
     typeof l.countryCode === 'string'
   );
 };
+
+const isPlace = (v: unknown): v is SavedPlace => {
+  const p = v as SavedPlace;
+  return (
+    typeof p === 'object' &&
+    p !== null &&
+    typeof p.id === 'string' &&
+    typeof p.name === 'string' &&
+    typeof p.countryCode === 'string' &&
+    Number.isFinite(p.latitude) &&
+    Number.isFinite(p.longitude)
+  );
+};
+
+/** Bozuk kayıtları ayıklar; seçili konum silinmişse bulunulan konuma döner */
+function parsePlaces(v: unknown): PlacesState {
+  const raw = (
+    typeof v === 'object' && v !== null ? v : {}
+  ) as Partial<PlacesState>;
+  const saved = Array.isArray(raw.saved) ? raw.saved.filter(isPlace) : [];
+  const selectedId =
+    typeof raw.selectedId === 'string' &&
+    saved.some(place => place.id === raw.selectedId)
+      ? raw.selectedId
+      : CURRENT_PLACE_ID;
+  return { selectedId, saved };
+}
 
 /** Eksik/eski alanları varsayılanlarla tamamlar (sürüm geçişlerine dayanıklı) */
 function mergeSettings(v: unknown): AppSettings | null {
@@ -68,4 +101,6 @@ export const storage = {
   saveLocation: (location: UserLocation) => write(KEYS.location, location),
   loadSettings: async () => mergeSettings(await readJson(KEYS.settings)),
   saveSettings: (settings: AppSettings) => write(KEYS.settings, settings),
+  loadPlaces: async () => parsePlaces(await readJson(KEYS.places)),
+  savePlaces: (places: PlacesState) => write(KEYS.places, places),
 };
