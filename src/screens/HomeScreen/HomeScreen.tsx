@@ -17,11 +17,17 @@ import {
   ReligiousDaySheet,
   SelectedReligiousEvent,
   SettingsSheet,
+  SideMenu,
+  SideMenuItem,
+  TrackerCard,
+  PrayedPromptSheet,
 } from '../../components';
 import { Translations } from '../../i18n';
 import { useLocation } from '../../hooks/useLocation';
 import { useNotificationScheduler } from '../../hooks/useNotificationScheduler';
 import { usePrayerState } from '../../hooks/usePrayerState';
+import { usePrayerTracker } from '../../hooks/useDayLog';
+import { usePrayedPrompt } from '../../hooks/usePrayedPrompt';
 import { arcProgress } from '../../components/PrayerHero/scenes';
 import {
   eventName,
@@ -38,6 +44,9 @@ import { dayKey, makeDay, noonOf } from '../../utils/calendar';
 import { formatDayLabel } from '../../utils/dateLabels';
 import { formatHijriDate } from '../../utils/hijri';
 import { MonthlyScreen } from '../MonthlyScreen';
+import { TesbihatScreen } from '../TesbihatScreen';
+import { FastingScreen } from '../FastingScreen';
+import { TrackerScreen } from '../TrackerScreen';
 import {
   formatClock,
   formatCountdown,
@@ -96,6 +105,8 @@ function PrayerTimesView({ location, locations }: PrayerTimesViewProps) {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [locationsOpen, setLocationsOpen] = useState(false);
   const [monthlyOpen, setMonthlyOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [menuScreen, setMenuScreen] = useState<SideMenuItem | null>(null);
   const [religiousSheet, setReligiousSheet] =
     useState<SelectedReligiousEvent | null>(null);
 
@@ -110,6 +121,15 @@ function PrayerTimesView({ location, locations }: PrayerTimesViewProps) {
     entries,
   } = usePrayerState(location);
   const notifications = useNotificationScheduler(location);
+  const prayed = usePrayedPrompt({ current, phase, currentStartedAt });
+  // Başka bir panel ya da ekran açıkken soru beklemede kalır
+  const otherOverlayOpen =
+    settingsOpen ||
+    locationsOpen ||
+    monthlyOpen ||
+    menuOpen ||
+    menuScreen !== null ||
+    religiousSheet !== null;
 
   const phaseName = (id: PrayerPhase) =>
     id === 'sunrise' ? t.hero.sunrise : t.prayers[id];
@@ -132,6 +152,8 @@ function PrayerTimesView({ location, locations }: PrayerTimesViewProps) {
 
   // Bugünkü ve yaklaşan dini gün/geceler (gün değişince yeniden hesaplanır)
   const todayKey = dayKey(now);
+  const tracker = usePrayerTracker();
+  const todayDone = tracker.log?.[todayKey] ?? [];
   const religious = useMemo(() => {
     const today = noonOf(new Date());
     return {
@@ -193,6 +215,7 @@ function PrayerTimesView({ location, locations }: PrayerTimesViewProps) {
             settingsA11yLabel: t.settings.open,
             onPressLocation: () => setLocationsOpen(true),
             onPressSettings: () => setSettingsOpen(true),
+            onPressMenu: () => setMenuOpen(true),
           }}
           gregorianDate={formatGregorianDate(now, utcOffsetMinutes, t)}
           hijriDate={formatHijriDate(now, utcOffsetMinutes, t)}
@@ -207,6 +230,20 @@ function PrayerTimesView({ location, locations }: PrayerTimesViewProps) {
             items={bannerItems}
             detailsLabel={t.religious.details}
           />
+          <View style={styles.tracker}>
+            <TrackerCard
+              items={entries.map(entry => ({
+                id: entry.id,
+                name: t.prayers[entry.id],
+                checked: todayDone.includes(entry.id),
+                disabled: !tracker.log || entry.time > now,
+              }))}
+              onToggle={id => tracker.toggle(todayKey, id)}
+              onOpen={() => setMenuScreen('tracker')}
+              toggleLabel={t.tracker.toggle}
+              openLabel={t.menu.tracker}
+            />
+          </View>
           <View style={styles.list}>
             {entries.map(entry => (
               <PrayerTimeRow
@@ -235,9 +272,40 @@ function PrayerTimesView({ location, locations }: PrayerTimesViewProps) {
         placeName={place}
       />
 
+      <SideMenu
+        visible={menuOpen}
+        onClose={() => setMenuOpen(false)}
+        onSelect={item => {
+          setMenuOpen(false);
+          setMenuScreen(item);
+        }}
+      />
+
+      <TrackerScreen
+        visible={menuScreen === 'tracker'}
+        onClose={() => setMenuScreen(null)}
+        today={{ now, times: entries, formatTime: clock }}
+      />
+
+      <FastingScreen
+        visible={menuScreen === 'fasting'}
+        onClose={() => setMenuScreen(null)}
+      />
+
+      <TesbihatScreen
+        visible={menuScreen === 'tesbihat'}
+        onClose={() => setMenuScreen(null)}
+      />
+
       <ReligiousDaySheet
         selected={religiousSheet}
         onClose={() => setReligiousSheet(null)}
+      />
+
+      <PrayedPromptSheet
+        prompt={otherOverlayOpen ? null : prayed.prompt}
+        onAnswer={prayed.answer}
+        onDismiss={prayed.dismiss}
       />
 
       <LocationSheet
@@ -275,5 +343,8 @@ const styles = StyleSheet.create({
   },
   list: {
     gap: spacing.sm + 2,
+  },
+  tracker: {
+    marginBottom: spacing.md,
   },
 });

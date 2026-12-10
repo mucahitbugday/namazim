@@ -53,9 +53,9 @@ export function Header({
         >
           <SettingsIcon />
         </Pressable>
-        {/* <Pressable onPress={onPressMenu} hitSlop={8}>
+        <Pressable onPress={onPressMenu} hitSlop={8}>
           <MenuIcon />
-        </Pressable> */}
+        </Pressable>
       </View>
     </View>
   );

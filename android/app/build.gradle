@@ -95,7 +95,8 @@ android {
         targetSdkVersion rootProject.ext.targetSdkVersion
         // Her Play Store yüklemesinde versionCode bir artırılmalı
         versionCode 1
-        versionName "1.0.0"
+        // Sürüm adı package.json'daki "version" alanından gelir (menüde de o gösterilir)
+        versionName = new groovy.json.JsonSlurper().parse(rootProject.file("../package.json")).version
     }
         // Her mimari için ayrı APK üret (tek büyük universal APK yerine)
     splits {

@@ -218,7 +218,7 @@ function MonthlyContent({
           ]}
         />
 
-        <View style={styles.week}>
+        {/* <View style={styles.week}>
           <WeekStrip
             days={week}
             selectedKey={selectedKey}
@@ -234,7 +234,7 @@ function MonthlyContent({
             prevLabel={t.calendar.prevWeek}
             nextLabel={t.calendar.nextWeek}
           />
-        </View>
+        </View> */}
       </View>
 
       <MonthTable

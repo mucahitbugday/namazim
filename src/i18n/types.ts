@@ -1,4 +1,5 @@
 import type { ReligiousDayId } from '../religious/religiousDays';
+import type { DhikrId, TesbihatGroupId } from '../data/tesbihat';
 import { PrayerId } from '../types';
 
 export type Language = 'tr' | 'en';
@@ -95,6 +96,85 @@ export interface Translations {
     nextWeek: string;
     prevMonth: string;
     nextMonth: string;
+  };
+  menu: {
+    open: string;
+    close: string;
+    /** Menü üstündeki görselde uygulama adı ve kısa açıklama */
+    appName: string;
+    tagline: string;
+    tracker: string;
+    trackerHint: string;
+    tesbihat: string;
+    tesbihatHint: string;
+    fasting: string;
+    fastingHint: string;
+    version: (version: string) => string;
+  };
+  tracker: {
+    back: string;
+    today: string;
+    progress: (done: number, total: number) => string;
+    allDone: string;
+    /** possible: ayın bugüne kadarki günleri × 5 vakit */
+    monthSummary: (done: number, possible: number) => string;
+    toggle: (prayer: string) => string;
+    /** Vakti henüz girmemiş namazın satırında gösterilir */
+    notYet: (time: string) => string;
+  };
+  prayedPrompt: {
+    /** Namazın adı (vakit adından farklı olabilir: İmsak vakti → Sabah namazı) */
+    prayerNames: Record<PrayerId, string>;
+    title: string;
+    ended: (prayer: string) => string;
+    question: (prayer: string) => string;
+    yes: string;
+    no: string;
+    later: string;
+    hint: string;
+  };
+  fasting: {
+    back: string;
+    fasted: string;
+    done: string;
+    notDone: string;
+    monthSummary: (days: number) => string;
+    ramadan: string;
+    toggle: (label: string) => string;
+  };
+  tesbihat: {
+    back: string;
+    tap: string;
+    reset: string;
+    restart: string;
+    done: string;
+    groups: Record<TesbihatGroupId, string>;
+    groupHints: Record<TesbihatGroupId, string>;
+    meanings: Record<DhikrId, string>;
+    times: (count: number) => string;
+    edit: string;
+    finishEdit: string;
+    add: string;
+    emptyMine: string;
+    emptyGroup: string;
+    resetDefaults: string;
+    remove: (name: string) => string;
+    removeTitle: string;
+    removeMessage: (name: string) => string;
+    removeConfirm: string;
+    cancel: string;
+    form: {
+      addTitle: string;
+      editTitle: string;
+      close: string;
+      reading: string;
+      readingPlaceholder: string;
+      arabic: string;
+      meaning: string;
+      target: string;
+      save: string;
+      defaultNote: string;
+    };
   };
   religious: {
     names: Record<ReligiousDayId, string>;

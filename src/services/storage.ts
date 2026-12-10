@@ -6,12 +6,24 @@ import {
   SavedPlace,
   UserLocation,
 } from '../types';
+import { parseTesbihatGroups, TesbihatGroups } from '../utils/tesbihat';
+import { DayLog, parseDayLog } from '../utils/tracker';
 
 const KEYS = {
   location: '@namazim/location',
   settings: '@namazim/settings',
   places: '@namazim/places',
+  /** "Namazını kıldın mı?" sorusunun en son cevaplandığı vakit */
+  prayedPrompt: '@namazim/prayedPrompt',
+  tesbihat: '@namazim/tesbihat',
 } as const;
+
+/** Gün kayıtlarının (namaz, oruç takibi) saklandığı anahtarlar */
+export const DAY_LOG_KEYS = {
+  prayers: '@namazim/tracker',
+  fasting: '@namazim/fasting',
+} as const;
+export type DayLogKind = keyof typeof DAY_LOG_KEYS;
 
 async function readJson(key: string): Promise<unknown> {
   try {
@@ -103,4 +115,17 @@ export const storage = {
   saveSettings: (settings: AppSettings) => write(KEYS.settings, settings),
   loadPlaces: async () => parsePlaces(await readJson(KEYS.places)),
   savePlaces: (places: PlacesState) => write(KEYS.places, places),
+  loadDayLog: async <Id extends string>(
+    kind: DayLogKind,
+    ids: readonly Id[],
+  ) => parseDayLog(await readJson(DAY_LOG_KEYS[kind]), ids),
+  saveDayLog: (kind: DayLogKind, log: DayLog) =>
+    write(DAY_LOG_KEYS[kind], log),
+  loadPrayedPrompt: async () => {
+    const value = await readJson(KEYS.prayedPrompt);
+    return typeof value === 'string' ? value : null;
+  },
+  savePrayedPrompt: (id: string) => write(KEYS.prayedPrompt, id),
+  loadTesbihat: async () => parseTesbihatGroups(await readJson(KEYS.tesbihat)),
+  saveTesbihat: (groups: TesbihatGroups) => write(KEYS.tesbihat, groups),
 };
