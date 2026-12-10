@@ -45,6 +45,12 @@ import {
   formatGregorianDate,
 } from '../../utils/time';
 
+/** Hero yüksekliği sınırları (durum çubuğu hariç) */
+const HERO_MIN = 300;
+const HERO_MAX = 440;
+const clamp = (value: number, min: number, max: number) =>
+  Math.min(max, Math.max(min, value));
+
 export function HomeScreen() {
   const locations = useLocation();
 
@@ -111,7 +117,16 @@ function PrayerTimesView({ location, locations }: PrayerTimesViewProps) {
 
   const clock = (date: Date) => formatClock(date, utcOffsetMinutes, t.clock24h);
   const place = formatPlaceName(location.city, location.countryCode, t);
-  const heroHeight = Math.min(440, Math.max(380, height * 0.5));
+  // Ana ekran kaymadan sığsın: hero, alttaki liste ölçüldükten sonra kalan alanı kullanır
+  const [contentHeight, setContentHeight] = useState(0);
+  const bottomPadding = insets.bottom + spacing.lg;
+  const heroHeight = contentHeight
+    ? clamp(
+        height - insets.top - contentHeight - bottomPadding,
+        HERO_MIN,
+        HERO_MAX,
+      )
+    : clamp(height * 0.45, HERO_MIN, HERO_MAX);
 
   // Bugünkü ve yaklaşan dini gün/geceler (gün değişince yeniden hesaplanır)
   const todayKey = dayKey(now);
@@ -119,7 +134,7 @@ function PrayerTimesView({ location, locations }: PrayerTimesViewProps) {
     const today = noonOf(new Date());
     return {
       today: getReligiousEvents(today).map(event => ({ event, date: today })),
-      upcoming: getUpcomingEvents(today).slice(0, 2),
+      upcoming: getUpcomingEvents(today).slice(0, 1),
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [todayKey]);
@@ -127,6 +142,7 @@ function PrayerTimesView({ location, locations }: PrayerTimesViewProps) {
   const openReligious = (event: ReligiousEvent, date: Date) =>
     setReligiousSheet({ event, dateLabel: formatDayLabel(makeDay(date), t) });
 
+  // Yer kaplamasın diye tek kart: bugünkü, yoksa en yakın yaklaşan gün/gece
   const bannerItems: BannerItem[] = [
     ...religious.today.map(({ event, date }) => ({
       key: `today-${event.id}`,
@@ -146,7 +162,7 @@ function PrayerTimesView({ location, locations }: PrayerTimesViewProps) {
       isToday: false,
       onPress: () => openReligious(event, event.date),
     })),
-  ];
+  ].slice(0, 1);
 
   // Güneş vakit içinde geçen süreye göre yay üzerinde ilerler
   const periodProgress =
@@ -157,7 +173,7 @@ function PrayerTimesView({ location, locations }: PrayerTimesViewProps) {
     <View style={styles.container}>
       <StatusBar barStyle="light-content" />
       <ScrollView
-        contentContainerStyle={{ paddingBottom: insets.bottom + spacing.xxl }}
+        contentContainerStyle={{ paddingBottom: bottomPadding }}
         showsVerticalScrollIndicator={false}
         bounces={false}
       >
@@ -181,7 +197,10 @@ function PrayerTimesView({ location, locations }: PrayerTimesViewProps) {
           height={heroHeight}
         />
 
-        <View style={styles.content}>
+        <View
+          style={styles.content}
+          onLayout={e => setContentHeight(e.nativeEvent.layout.height)}
+        >
           <ReligiousDayBanner
             items={bannerItems}
             detailsLabel={t.religious.details}
@@ -250,9 +269,9 @@ const styles = StyleSheet.create({
   },
   content: {
     paddingHorizontal: spacing.xl,
-    paddingTop: spacing.xxl + spacing.sm,
+    paddingTop: spacing.xl,
   },
   list: {
-    gap: spacing.md,
+    gap: spacing.sm + 2,
   },
 });

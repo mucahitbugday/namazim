@@ -87,7 +87,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.sm,
     borderWidth: 1,
     borderColor: 'transparent',
-    paddingVertical: spacing.lg,
+    paddingVertical: spacing.md + 2,
     paddingHorizontal: spacing.lg,
     shadowColor: colors.shadow,
     shadowOpacity: 0.1,

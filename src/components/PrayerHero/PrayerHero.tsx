@@ -35,6 +35,8 @@ export function PrayerHero({
   height,
 }: PrayerHeroProps) {
   const insets = useSafeAreaInsets();
+  // Kısa ekranlarda daire de küçülür (başlık + tarih satırı ≈ 120 dp)
+  const circleSize = Math.min(236, Math.max(184, height - 124));
 
   return (
     <View style={[styles.container, { height: height + insets.top }]}>
@@ -49,6 +51,7 @@ export function PrayerHero({
             nextLabel={nextLabel}
             countdown={countdown}
             caption={caption}
+            size={circleSize}
           />
         </View>
 
