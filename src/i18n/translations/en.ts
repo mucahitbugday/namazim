@@ -15,6 +15,7 @@ export const en: Translations = {
     remaining: 'Remaining',
     now: 'Now',
     next: prayer => `Next: ${prayer}`,
+    sunrise: 'Sunrise',
   },
   date: {
     weekdays: [

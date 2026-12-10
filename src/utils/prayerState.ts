@@ -1,6 +1,6 @@
 import { PRAYERS } from '../constants/prayers';
 import { getDailyPrayerTimes } from '../services/prayerTimes';
-import { PrayerId, PrayerLocation, PrayerState } from '../types';
+import { PrayerId, PrayerLocation, PrayerPhase, PrayerState } from '../types';
 import { DAY } from './time';
 
 /** Şu ana göre mevcut vakti, bitişini ve tüm vakitlerin bir sonraki başlangıcını hesaplar */
@@ -39,17 +39,31 @@ export function computePrayerState(
     currentEndsAt = today[PRAYERS[index + 1]];
   }
 
+  // İmsakta önce güneşin doğuşuna, güneş doğduktan sonra öğleye geri sayılır
+  const afterSunrise = current === 'fajr' && now >= today.sunrise;
+  const phase: PrayerPhase = afterSunrise ? 'sunrise' : current;
+  const countdownTo =
+    current === 'fajr' && !afterSunrise
+      ? { id: 'sunrise' as const, at: today.sunrise }
+      : {
+          id: PRAYERS[(index + 1) % PRAYERS.length],
+          at: currentEndsAt,
+        };
+
   const entries = PRAYERS.map(id => ({
     id,
     time: today[id],
     nextOccurrence: today[id] > now ? today[id] : tomorrow[id],
-    isCurrent: id === current,
+    // Güneş doğduktan sonra imsak vakti bitmiştir; öğleye kadar "Şimdi" gösterilmez
+    isCurrent: id === current && !afterSunrise,
   }));
 
   return {
     current,
     currentStartedAt,
     currentEndsAt,
+    phase,
+    countdownTo,
     entries,
   };
 }

@@ -22,6 +22,7 @@ export function getDailyPrayerTimes(
   );
   return {
     fajr: times.fajr,
+    sunrise: times.sunrise,
     dhuhr: times.dhuhr,
     asr: times.asr,
     maghrib: times.maghrib,

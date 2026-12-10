@@ -43,7 +43,11 @@ export interface PlacesState {
 /** locating: konum aranıyor; denied: izin yok; unavailable: GPS sinyali/servisi yok */
 export type LocationStatus = 'locating' | 'ready' | 'denied' | 'unavailable';
 
-export type DailyPrayerTimes = Record<PrayerId, Date>;
+/** Günün vakitleri ve güneşin doğuşu (imsak vaktinin bitişi) */
+export type DailyPrayerTimes = Record<PrayerId, Date> & { sunrise: Date };
+
+/** Ana ekranda gösterilen an: beş vakitten biri ya da güneşin doğuşundan öğleye kadar olan süre */
+export type PrayerPhase = PrayerId | 'sunrise';
 
 export interface PrayerEntry {
   id: PrayerId;
@@ -60,5 +64,12 @@ export interface PrayerState {
   currentStartedAt: Date;
   /** Mevcut vaktin bittiği an (= bir sonraki vaktin başlangıcı) */
   currentEndsAt: Date;
+  /**
+   * Ekranda gösterilen dönem: imsakta güneş doğduktan sonra 'sunrise' olur
+   * (imsak vakti biter, öğleye kadar vakit yoktur)
+   */
+  phase: PrayerPhase;
+  /** Geri sayımın hedefi: imsakta önce güneşin doğuşu, sonra öğle */
+  countdownTo: { id: PrayerPhase; at: Date };
   entries: PrayerEntry[];
 }

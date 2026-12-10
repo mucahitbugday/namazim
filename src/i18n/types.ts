@@ -15,7 +15,13 @@ export interface Translations {
   /** Saat biçimi: true => 13:05, false => 1:05 PM */
   clock24h: boolean;
   prayers: Record<PrayerId, string>;
-  hero: { remaining: string; now: string; next: (prayer: string) => string };
+  hero: {
+    remaining: string;
+    now: string;
+    next: (prayer: string) => string;
+    /** Güneşin doğuşu (imsak vaktinin bitişi) */
+    sunrise: string;
+  };
   date: { weekdays: string[]; months: string[]; hijriMonths: string[] };
   countries: Record<string, string>;
   location: {

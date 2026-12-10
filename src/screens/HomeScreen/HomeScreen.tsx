@@ -22,7 +22,6 @@ import { Translations } from '../../i18n';
 import { useLocation } from '../../hooks/useLocation';
 import { useNotificationScheduler } from '../../hooks/useNotificationScheduler';
 import { usePrayerState } from '../../hooks/usePrayerState';
-import { PRAYERS } from '../../constants/prayers';
 import { arcProgress } from '../../components/PrayerHero/scenes';
 import {
   eventName,
@@ -34,7 +33,7 @@ import { formatPlaceName } from '../../services/geocoding';
 import { openPermissionSettings } from '../../services/notifications';
 import { useSettings } from '../../settings';
 import { colors, spacing } from '../../theme';
-import { LocationStatus, UserLocation } from '../../types';
+import { LocationStatus, PrayerPhase, UserLocation } from '../../types';
 import { dayKey, makeDay, noonOf } from '../../utils/calendar';
 import { formatDayLabel } from '../../utils/dateLabels';
 import { formatHijriDate } from '../../utils/hijri';
@@ -106,11 +105,14 @@ function PrayerTimesView({ location, locations }: PrayerTimesViewProps) {
     current,
     currentStartedAt,
     currentEndsAt,
+    phase,
+    countdownTo,
     entries,
   } = usePrayerState(location);
   const notifications = useNotificationScheduler(location);
 
-  const nextPrayer = PRAYERS[(PRAYERS.indexOf(current) + 1) % PRAYERS.length];
+  const phaseName = (id: PrayerPhase) =>
+    id === 'sunrise' ? t.hero.sunrise : t.prayers[id];
 
   const { atTime, reminder, perPrayer } = settings.notifications;
   const anyNotificationOn = atTime || reminder.enabled;
@@ -180,9 +182,9 @@ function PrayerTimesView({ location, locations }: PrayerTimesViewProps) {
         <PrayerHero
           prayer={current}
           bodyProgress={arcProgress(current, periodProgress)}
-          prayerName={t.prayers[current]}
-          nextLabel={t.hero.next(t.prayers[nextPrayer])}
-          countdown={formatCountdown(currentEndsAt.getTime() - now.getTime())}
+          prayerName={phaseName(phase)}
+          nextLabel={t.hero.next(phaseName(countdownTo.id))}
+          countdown={formatCountdown(countdownTo.at.getTime() - now.getTime())}
           caption={t.hero.remaining}
           header={{
             location: place,

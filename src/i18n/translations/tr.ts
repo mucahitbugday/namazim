@@ -15,6 +15,7 @@ export const tr: Translations = {
     remaining: 'Kalan süre',
     now: 'Şimdi',
     next: prayer => `Sonraki vakit: ${prayer}`,
+    sunrise: 'Güneş',
   },
   date: {
     weekdays: [

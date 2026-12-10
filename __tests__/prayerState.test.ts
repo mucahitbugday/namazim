@@ -90,6 +90,40 @@ describe('computePrayerState', () => {
     expect(evening.currentEndsAt > dubai('2024-09-13T04:00:00')).toBe(true);
   });
 
+  describe('countdown target', () => {
+    const state = (time: string) =>
+      computePrayerState(dubai(time), DUBAI, DUBAI_OFFSET);
+
+    it('counts down to sunrise during imsak', () => {
+      const s = state('2024-09-12T05:00:00');
+      expect(s.phase).toBe('fajr');
+      expect(s.countdownTo.id).toBe('sunrise');
+      expect(formatClock(s.countdownTo.at, DUBAI_OFFSET, true)).toBe('06:01');
+      expect(s.entries.find(e => e.isCurrent)?.id).toBe('fajr');
+    });
+
+    it('counts down to dhuhr after sunrise, with no current prayer', () => {
+      const s = state('2024-09-12T09:00:00');
+      expect(s.current).toBe('fajr');
+      expect(s.phase).toBe('sunrise');
+      expect(s.countdownTo.id).toBe('dhuhr');
+      expect(s.countdownTo.at.getTime()).toBe(
+        s.entries.find(e => e.id === 'dhuhr')!.time.getTime(),
+      );
+      expect(s.entries.some(e => e.isCurrent)).toBe(false);
+    });
+
+    it.each([
+      ['2024-09-12T13:00:00', 'asr'],
+      ['2024-09-12T22:00:00', 'fajr'],
+      ['2024-09-12T03:00:00', 'fajr'],
+    ])('%s counts down to %s', (time, target) => {
+      const s = state(time);
+      expect(s.countdownTo.id).toBe(target);
+      expect(s.countdownTo.at.getTime()).toBe(s.currentEndsAt.getTime());
+    });
+  });
+
   it('upcoming entries point to the future', () => {
     const now = dubai('2024-09-12T16:00:00');
     const s = computePrayerState(now, DUBAI, DUBAI_OFFSET);
