@@ -4,3 +4,4 @@ export * from './TrackerScreen';
 export * from './TesbihatScreen';
 export * from './FastingScreen';
 export * from './SettingsScreen';
+export * from './GuideScreen';

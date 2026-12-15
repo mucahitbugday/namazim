@@ -17,6 +17,7 @@
     "reset": "cd android && gradlew.bat clean && cd .. && if exist android\\.gradle rmdir /s /q android\\.gradle && if exist android\\build rmdir /s /q android\\build && if exist android\\app\\build rmdir /s /q android\\app\\build"
   },
   "dependencies": {
+    "@dr.pogodin/react-native-fs": "^2.41.0",
     "@react-native-async-storage/async-storage": "^3.1.1",
     "@react-native-community/geolocation": "^3.4.0",
     "@react-native-firebase/app": "^27.2.0",
@@ -29,6 +30,7 @@
     "react-native": "0.89.0",
     "react-native-notify-kit": "^10.10.3",
     "react-native-safe-area-context": "^5.5.2",
+    "react-native-sound": "^0.13.0",
     "react-native-svg": "^15.16.2"
   },
   "devDependencies": {

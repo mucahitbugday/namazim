@@ -204,7 +204,8 @@ export const en: Translations = {
     reminderBody: (prayer, time) => `${prayer} begins at ${time}.`,
     toggleLabel: prayer => `${prayer} notification`,
     testTitle: 'Namazim test notification',
-    testBody: 'Notifications are working. You will get one like this when a prayer time begins.',
+    testBody:
+      'Notifications are working. You will get one like this when a prayer time begins.',
   },
   calendar: {
     title: 'Prayer Times',
@@ -258,6 +259,8 @@ export const en: Translations = {
     tesbihatHint: 'Daily dhikr and your own',
     fasting: 'Fasting Tracker',
     fastingHint: 'Mark the days you have fasted',
+    guide: 'Prayer Guide',
+    guideHint: 'Wudu, how to pray, surahs and supplications',
     version: version => `Version ${version}`,
   },
   tracker: {
@@ -329,7 +332,8 @@ export const en: Translations = {
         'There is no god but Allah, alone, without partner. His is the dominion and His is the praise, and He has power over all things.',
       salavat: 'O Allah, send blessings upon our master Muhammad.',
       subhanallahiVeBihamdihi: 'Glory and praise be to Allah.',
-      istigfarTevbe: 'I seek forgiveness from Allah and turn to Him in repentance.',
+      istigfarTevbe:
+        'I seek forgiveness from Allah and turn to Him in repentance.',
       hasbiyallah:
         'Allah is sufficient for me; there is no god but Him. In Him I put my trust, and He is the Lord of the Mighty Throne.',
       bismillahillezi:
@@ -343,7 +347,8 @@ export const en: Translations = {
       felak:
         'Say: I seek refuge in the Lord of daybreak from the evil of what He created, from the evil of darkness when it settles, from the evil of those who blow on knots and from the evil of an envier when he envies.',
       nas: 'Say: I seek refuge in the Lord of mankind, the King of mankind, the God of mankind, from the evil of the retreating whisperer who whispers into the hearts of mankind, from among the jinn and mankind.',
-      bismikeAllahumme: 'In Your name, O Allah, I die (sleep) and I live (wake).',
+      bismikeAllahumme:
+        'In Your name, O Allah, I die (sleep) and I live (wake).',
     },
     times: count => `${count}×`,
     edit: 'Edit',
@@ -384,6 +389,88 @@ export const en: Translations = {
     reminderToggle: 'Religious day reminders',
     reminderHint: 'You are reminded the evening before holy nights and Eids.',
     notificationBody: 'May it be blessed for you and your loved ones.',
+  },
+  guide: {
+    back: 'Back',
+    downloadTitle: 'Download audio to your phone',
+    downloadHint:
+      'Surah and supplication recordings are downloaded once, then play offline.',
+    downloadAction: 'Download all',
+    downloading: (done, total) => `Downloading… ${done}/${total}`,
+    downloaded: 'All audio is on your phone; you can listen offline.',
+    downloadFailed:
+      'Some recordings could not be downloaded. Check your internet connection.',
+    retry: 'Try again',
+    play: 'Listen',
+    stop: 'Stop',
+    preparing: 'Preparing audio…',
+    audioFailed:
+      'The recording could not be downloaded. Check your internet connection.',
+    noAudio: 'There is no recording for this supplication.',
+    reading: 'Transliteration',
+    meaning: 'Meaning',
+    recitedHere: 'Recited here',
+    topicCount: n => `${n} topics`,
+    itemCount: n => `${n} items`,
+    sources:
+      'Qur’an audio: Mishary Alafasy (everyayah.com). Supplication audio: Hisn al-Muslim (hisnmuslim.com). Based on the Hanafi school; Shafi’i differences are noted.',
+    genderLabel: 'Show the movements for',
+    male: 'Men',
+    female: 'Women',
+    forMen: 'For men',
+    forWomen: 'For women',
+    figureLegend:
+      'In the drawings the qibla is on the right. The dashed line shows where the eyes look. Tap a drawing to see its details.',
+    shafiiTitle: 'In the Shafi’i school',
+    rakats: n => `${n} rak’ahs`,
+    intention: 'Intention',
+    nextPart: 'Next part',
+    goodToKnow: 'Good to know',
+    viewMovement: 'see the movement',
+    aboutSurahs: 'Which surahs to recite',
+    searchPlaceholder: 'Search topics, surahs or supplications',
+    clearSearch: 'Clear search',
+    results: n => (n === 1 ? '1 result' : `${n} results`),
+    noResults: 'Nothing matched your search.',
+    fivePrayers: 'The Five Daily Prayers',
+    fivePrayersHint: 'Each prayer rak’ah by rak’ah, from intention to salam',
+    movements: 'Movements of the Prayer',
+    movementsHint:
+      'Where your hands, feet and eyes should be in takbir, standing, bowing, prostration and sitting, with drawings for men and women.',
+    openMovements: 'See the movements',
+    beginnerPath: 'New to Prayer?',
+    beginnerPathHint: 'Follow these steps in order to learn how to pray',
+    allTopics: 'All Topics',
+    path: {
+      wudu: {
+        title: 'Learn how to make wudu',
+        hint: 'Ablution comes before prayer; step by step',
+      },
+      conditions: {
+        title: 'Learn the conditions of prayer',
+        hint: 'Purity, covering, qibla, time and intention',
+      },
+      times: {
+        title: 'Learn the times and rak’ahs',
+        hint: 'When each prayer is prayed and how many rak’ahs',
+      },
+      movements: {
+        title: 'Learn the movements',
+        hint: 'Standing, bowing, prostration and sitting, with drawings',
+      },
+      duas: {
+        title: 'Memorise the supplications',
+        hint: 'Subhanaka, Tashahhud, Salawat, Rabbana…',
+      },
+      surahs: {
+        title: 'Memorise the short surahs',
+        hint: 'Al-Fatiha and the short surahs, with audio',
+      },
+      firstPrayer: {
+        title: 'Pray your first prayer',
+        hint: 'Start with Fajr, the shortest one',
+      },
+    },
   },
   backup: {
     title: 'Cloud backup',

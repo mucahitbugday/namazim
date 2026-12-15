@@ -48,9 +48,17 @@ test('side menu shows the header art, app name and the menu sections and the ver
   );
   expect(onSelect).toHaveBeenCalledWith('fasting');
 
+  await ReactTestRenderer.act(() =>
+    tree.root
+      .find(node => node.props.accessibilityLabel === 'Namaz Rehberi')
+      .props.onPress(),
+  );
+  expect(onSelect).toHaveBeenCalledWith('guide');
+
   const text = textOf(tree);
   for (const label of [
     'Namazım',
+    'Namaz Rehberi',
     'Namaz Takibim',
     'Oruç Takibim',
     'Tesbihatlar',

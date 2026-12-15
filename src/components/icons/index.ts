@@ -10,3 +10,4 @@ export * from './PlaceIcons';
 export * from './MenuIcons';
 export * from './GoogleIcon';
 export * from './SettingsIcons';
+export * from './GuideIcons';

@@ -47,6 +47,7 @@ import { TesbihatScreen } from '../TesbihatScreen';
 import { FastingScreen } from '../FastingScreen';
 import { TrackerScreen } from '../TrackerScreen';
 import { SettingsScreen } from '../SettingsScreen';
+import { GuideScreen } from '../GuideScreen';
 import {
   formatClock,
   formatCountdown,
@@ -294,6 +295,11 @@ function PrayerTimesView({ location, locations }: PrayerTimesViewProps) {
 
       <TesbihatScreen
         visible={menuScreen === 'tesbihat'}
+        onClose={() => setMenuScreen(null)}
+      />
+
+      <GuideScreen
+        visible={menuScreen === 'guide'}
         onClose={() => setMenuScreen(null)}
       />
 

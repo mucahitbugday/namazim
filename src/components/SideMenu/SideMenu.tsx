@@ -14,10 +14,16 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useI18n } from '../../settings';
 import { colors, radius, spacing, typography } from '../../theme';
 import { APP_VERSION } from '../../constants/app';
-import { BeadsIcon, ChevronIcon, CrescentIcon, TrackerIcon } from '../icons';
+import {
+  BeadsIcon,
+  BookIcon,
+  ChevronIcon,
+  CrescentIcon,
+  TrackerIcon,
+} from '../icons';
 import { MenuHeaderArt } from './MenuHeaderArt';
 
-export type SideMenuItem = 'tracker' | 'fasting' | 'tesbihat';
+export type SideMenuItem = 'guide' | 'tracker' | 'fasting' | 'tesbihat';
 
 interface SideMenuProps {
   visible: boolean;
@@ -123,6 +129,12 @@ export function SideMenu({ visible, onClose, onSelect }: SideMenuProps) {
         </View>
 
         <ScrollView style={styles.scroll} contentContainerStyle={styles.items}>
+          <MenuRow
+            icon={<BookIcon color={colors.accent} />}
+            title={t.menu.guide}
+            hint={t.menu.guideHint}
+            onPress={() => onSelect('guide')}
+          />
           <MenuRow
             icon={<TrackerIcon color={colors.accent} />}
             title={t.menu.tracker}

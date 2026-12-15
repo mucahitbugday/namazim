@@ -33,3 +33,33 @@ jest.mock('@react-native-firebase/firestore', () => ({
   getDoc: jest.fn(),
   setDoc: jest.fn(() => Promise.resolve()),
 }));
+
+// Namaz rehberi sesleri: dosyalar "telefonda yok" kabul edilir, indirme ve çalma
+// hemen başarılı olur. Ses testleri bu taklitleri kendi içinde değiştirebilir.
+jest.mock('@dr.pogodin/react-native-fs', () => ({
+  DocumentDirectoryPath: '/docs',
+  exists: jest.fn(() => Promise.resolve(false)),
+  mkdir: jest.fn(() => Promise.resolve()),
+  moveFile: jest.fn(() => Promise.resolve()),
+  unlink: jest.fn(() => Promise.resolve()),
+  downloadFile: jest.fn(() => ({
+    jobId: 1,
+    promise: Promise.resolve({ jobId: 1, statusCode: 200, bytesWritten: 1 }),
+  })),
+}));
+
+jest.mock('react-native-sound', () => {
+  class Sound {
+    static setCategory = jest.fn();
+    static instances = [];
+    constructor(path, _base, onLoad) {
+      this.path = path;
+      Sound.instances.push(this);
+      setTimeout(() => onLoad && onLoad(null), 0);
+    }
+    play = jest.fn(onEnd => setTimeout(() => onEnd && onEnd(true), 0));
+    stop = jest.fn();
+    release = jest.fn();
+  }
+  return { __esModule: true, default: Sound };
+});

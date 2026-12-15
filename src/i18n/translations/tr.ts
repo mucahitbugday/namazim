@@ -180,7 +180,8 @@ export const tr: Translations = {
       'Tam zamanlı alarm izni kapalı; bildirimler birkaç dakika gecikebilir.',
     openSettings: 'İzin ayarlarını aç',
     testNotification: 'Test bildirimi gönder',
-    testNotificationHint: 'Bildirimlerin telefonunuzda nasıl göründüğünü deneyin.',
+    testNotificationHint:
+      'Bildirimlerin telefonunuzda nasıl göründüğünü deneyin.',
     testNotificationSent: 'Test bildirimi gönderildi',
     back: 'Geri',
     accountSection: 'Hesap',
@@ -192,7 +193,8 @@ export const tr: Translations = {
     signedInAs: 'Google hesabıyla giriş yapıldı',
     signOut: 'Çıkış yap',
     signInFailed: 'Giriş yapılamadı. Lütfen tekrar deneyin.',
-    playServicesMissing: 'Google ile giriş için Google Play Hizmetleri gerekli.',
+    playServicesMissing:
+      'Google ile giriş için Google Play Hizmetleri gerekli.',
   },
   notifications: {
     channelPrayer: 'Namaz vakitleri',
@@ -203,7 +205,8 @@ export const tr: Translations = {
     reminderBody: (prayer, time) => `${prayer} vakti: ${time}`,
     toggleLabel: prayer => `${prayer} bildirimi`,
     testTitle: 'Namazım test bildirimi',
-    testBody: 'Bildirimler çalışıyor. Vakit girdiğinde böyle bir bildirim alacaksınız.',
+    testBody:
+      'Bildirimler çalışıyor. Vakit girdiğinde böyle bir bildirim alacaksınız.',
   },
   calendar: {
     title: 'Namaz Vakitleri',
@@ -257,6 +260,8 @@ export const tr: Translations = {
     tesbihatHint: 'Günlük zikirler ve kendi zikirlerin',
     fasting: 'Oruç Takibim',
     fastingHint: 'Tuttuğun oruçları işaretle',
+    guide: 'Namaz Rehberi',
+    guideHint: 'Abdest, namazın kılınışı, sureler ve dualar',
     version: version => `Sürüm ${version}`,
   },
   tracker: {
@@ -291,7 +296,9 @@ export const tr: Translations = {
     done: 'Maşallah, bu gün oruç tutuldu',
     notDone: 'Bu gün için oruç işaretlenmedi',
     monthSummary: days =>
-      days ? `Bu ay ${days} gün oruç tutuldu` : 'Bu ay henüz oruç işaretlenmedi',
+      days
+        ? `Bu ay ${days} gün oruç tutuldu`
+        : 'Bu ay henüz oruç işaretlenmedi',
     ramadan: 'Ramazan',
     toggle: label => `${label} olarak işaretle`,
   },
@@ -340,13 +347,15 @@ export const tr: Translations = {
       felak:
         'De ki: Yarattıklarının şerrinden, karanlığı çöktüğünde gecenin şerrinden, düğümlere üfleyenlerin şerrinden ve haset ettiğinde hasetçinin şerrinden sabahın Rabbine sığınırım.',
       nas: "De ki: İnsanların Rabbine, insanların Melik'ine, insanların İlah'ına sığınırım; insanların göğüslerine vesvese veren sinsi vesvesecinin şerrinden, cinlerden ve insanlardan.",
-      bismikeAllahumme: "Allah'ım, senin adınla ölür (uyur) ve dirilirim (uyanırım).",
+      bismikeAllahumme:
+        "Allah'ım, senin adınla ölür (uyur) ve dirilirim (uyanırım).",
     },
     times: count => `${count} kez`,
     edit: 'Düzenle',
     finishEdit: 'Bitti',
     add: 'Zikir ekle',
-    emptyMine: 'Henüz kendi zikrin yok. Okumak istediğin zikri ekle, burada sayabilirsin.',
+    emptyMine:
+      'Henüz kendi zikrin yok. Okumak istediğin zikri ekle, burada sayabilirsin.',
     emptyGroup: 'Bu grupta zikir kalmadı.',
     resetDefaults: 'Varsayılan zikirlere dön',
     remove: name => `${name} zikrini sil`,
@@ -364,7 +373,8 @@ export const tr: Translations = {
       meaning: 'Anlamı (isteğe bağlı)',
       target: 'Kaç kez okunacak?',
       save: 'Kaydet',
-      defaultNote: 'Uygulamanın zikirlerinde yalnızca okunma sayısı değiştirilebilir.',
+      defaultNote:
+        'Uygulamanın zikirlerinde yalnızca okunma sayısı değiştirilebilir.',
     },
   },
   religious: {
@@ -381,6 +391,87 @@ export const tr: Translations = {
     reminderToggle: 'Dini gün hatırlatmaları',
     reminderHint: 'Kandil ve bayramlardan bir gün önce akşam hatırlatılır.',
     notificationBody: 'Hayırlı ve bereketli olmasını dileriz.',
+  },
+  guide: {
+    back: 'Geri',
+    downloadTitle: 'Sesleri telefona indir',
+    downloadHint:
+      'Sure ve duaların sesleri bir kez indirilir, sonra internetsiz dinlenir.',
+    downloadAction: 'Tümünü indir',
+    downloading: (done, total) => `İndiriliyor… ${done}/${total}`,
+    downloaded: 'Tüm sesler telefonda; internetsiz dinleyebilirsiniz.',
+    downloadFailed:
+      'Bazı sesler indirilemedi. İnternet bağlantınızı kontrol edin.',
+    retry: 'Tekrar dene',
+    play: 'Dinle',
+    stop: 'Durdur',
+    preparing: 'Ses hazırlanıyor…',
+    audioFailed: 'Ses indirilemedi. İnternet bağlantınızı kontrol edin.',
+    noAudio: 'Bu duanın ses kaydı yok.',
+    reading: 'Okunuşu',
+    meaning: 'Anlamı',
+    recitedHere: 'Burada okunanlar',
+    topicCount: n => `${n} konu`,
+    itemCount: n => `${n} kayıt`,
+    sources:
+      'Kur’an sesleri: Mishary Alafasy (everyayah.com). Dua sesleri: Hisnü’l-Müslim (hisnmuslim.com). Hanefî mezhebine göre hazırlanmış, Şafiî farkları ayrıca belirtilmiştir.',
+    genderLabel: 'Hareketleri kim için gösterelim?',
+    male: 'Erkek',
+    female: 'Kadın',
+    forMen: 'Erkekler için',
+    forWomen: 'Kadınlar için',
+    figureLegend:
+      'Çizimlerde kıble sağ taraftadır. Kesikli çizgi gözlerin baktığı yeri gösterir. Ayrıntıları görmek için çizime dokunun.',
+    shafiiTitle: 'Şafiî mezhebinde',
+    rakats: n => `${n} rekât`,
+    intention: 'Niyet',
+    nextPart: 'Sonraki bölüm',
+    goodToKnow: 'Bilinmesi gerekenler',
+    viewMovement: 'hareketi incele',
+    aboutSurahs: 'Okunacak sureler',
+    searchPlaceholder: 'Konu, sure ya da dua ara',
+    clearSearch: 'Aramayı temizle',
+    results: n => `${n} sonuç`,
+    noResults: 'Aradığınız şey bulunamadı.',
+    fivePrayers: 'Beş Vakit Namaz',
+    fivePrayersHint: 'Her namazın niyetten selama, rekât rekât kılınışı',
+    movements: 'Namazın Hareketleri',
+    movementsHint:
+      'Tekbir, kıyam, rükû, secde ve oturuşta ellerin, ayakların ve bakışın nerede olacağı; kadın ve erkek için çizimlerle.',
+    openMovements: 'Hareketleri incele',
+    beginnerPath: 'Namaza Yeni Başlayanlar İçin',
+    beginnerPathHint: 'Bu adımları sırayla takip ederek namaz kılmayı öğrenin',
+    allTopics: 'Tüm Konular',
+    path: {
+      wudu: {
+        title: 'Abdest almayı öğrenin',
+        hint: 'Namazdan önce abdest alınır; adım adım anlatım',
+      },
+      conditions: {
+        title: 'Namazın şartlarını öğrenin',
+        hint: 'Temizlik, örtünme, kıble, vakit ve niyet',
+      },
+      times: {
+        title: 'Vakitleri ve rekât sayılarını öğrenin',
+        hint: 'Hangi namaz ne zaman ve kaç rekât kılınır',
+      },
+      movements: {
+        title: 'Namazın hareketlerini öğrenin',
+        hint: 'Kıyam, rükû, secde ve oturuş çizimlerle',
+      },
+      duas: {
+        title: 'Namazda okunan duaları ezberleyin',
+        hint: 'Sübhâneke, Ettehiyyâtü, Salli-Bârik, Rabbenâ…',
+      },
+      surahs: {
+        title: 'Kısa sureleri ezberleyin',
+        hint: 'Fâtiha ve namazda okunan kısa sureler, sesli',
+      },
+      firstPrayer: {
+        title: 'İlk namazınızı kılın',
+        hint: 'En kısası olan sabah namazıyla başlayın',
+      },
+    },
   },
   backup: {
     title: 'Bulut yedeği',
