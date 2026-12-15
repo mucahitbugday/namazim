@@ -263,6 +263,36 @@ export const tr: Translations = {
     guide: 'Namaz Rehberi',
     guideHint: 'Abdest, namazın kılınışı, sureler ve dualar',
     version: version => `Sürüm ${version}`,
+    share: 'Paylaş',
+    shareHint: 'Namazım’ı sevdiklerine öner',
+    rate: 'Değerlendir',
+    rateHint: 'Google Play’de yorum yap ve puan ver',
+  },
+  shareApp: {
+    title: 'Namazım’ı paylaş',
+    message: url =>
+      `Namaz vakitleri, ezan bildirimleri, namaz takibi, tesbihat ve sesli namaz rehberi bir arada: Namazım\n${url}`,
+  },
+  appUpdate: {
+    title: 'Yeni sürüm hazır',
+    requiredTitle: 'Güncelleme gerekli',
+    available: version => `Namazım ${version} Google Play’de.`,
+    current: version => `Yüklü sürüm: ${version}`,
+    required:
+      'Bu sürüm artık desteklenmiyor. Uygulamayı kullanmaya devam etmek için lütfen güncelleyin.',
+    whatsNew: 'Yenilikler',
+    defaultNote: 'Hata düzeltmeleri ve iyileştirmeler',
+    update: 'Güncelle',
+    later: 'Daha sonra',
+  },
+  rateApp: {
+    title: 'Namazım’ı beğendin mi?',
+    question: 'Bir dakikanı ayırır mısın?',
+    message:
+      'Yorumun ve puanın uygulamayı geliştirmemize ve daha çok kişiye ulaşmasına yardımcı olur.',
+    rate: 'Değerlendir',
+    later: 'Daha sonra',
+    never: 'Bir daha sorma',
   },
   tracker: {
     back: 'Geri',

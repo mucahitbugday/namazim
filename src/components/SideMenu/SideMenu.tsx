@@ -15,10 +15,17 @@ import { useI18n } from '../../settings';
 import { colors, radius, spacing, typography } from '../../theme';
 import { APP_VERSION } from '../../constants/app';
 import {
+  openStorePage,
+  PLAY_STORE_URL,
+  shareApp,
+} from '../../services/appStore';
+import {
   BeadsIcon,
   BookIcon,
   ChevronIcon,
   CrescentIcon,
+  ShareIcon,
+  StarIcon,
   TrackerIcon,
 } from '../icons';
 import { MenuHeaderArt } from './MenuHeaderArt';
@@ -158,12 +165,55 @@ export function SideMenu({ visible, onClose, onSelect }: SideMenuProps) {
         <View
           style={[styles.footer, { paddingBottom: insets.bottom + spacing.md }]}
         >
+          <View style={styles.appActions}>
+            <SmallAction
+              icon={<ShareIcon size={15} color={colors.accent} />}
+              label={t.menu.share}
+              hint={t.menu.shareHint}
+              onPress={() =>
+                shareApp(t.shareApp.message(PLAY_STORE_URL), t.shareApp.title)
+              }
+            />
+            <SmallAction
+              icon={<StarIcon size={15} color={colors.accent} />}
+              label={t.menu.rate}
+              hint={t.menu.rateHint}
+              onPress={openStorePage}
+            />
+          </View>
           <Text style={styles.version}>
             {t.menu.appName} · {t.menu.version(APP_VERSION)}
           </Text>
         </View>
       </Animated.View>
     </Modal>
+  );
+}
+
+interface SmallActionProps {
+  icon: ReactNode;
+  label: string;
+  hint: string;
+  onPress: () => void;
+}
+
+/** Menünün en altındaki küçük uygulama butonları (paylaş, değerlendir) */
+function SmallAction({ icon, label, hint, onPress }: SmallActionProps) {
+  return (
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      accessibilityHint={hint}
+      hitSlop={6}
+      style={({ pressed }) => [
+        styles.smallAction,
+        pressed && styles.rowPressed,
+      ]}
+    >
+      {icon}
+      <Text style={styles.smallActionText}>{label}</Text>
+    </Pressable>
   );
 }
 
@@ -230,6 +280,26 @@ const styles = StyleSheet.create({
   items: {
     padding: spacing.lg,
     gap: spacing.sm,
+  },
+  appActions: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    gap: spacing.sm,
+    marginBottom: spacing.sm,
+  },
+  smallAction: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    paddingVertical: 6,
+    paddingHorizontal: spacing.md,
+    borderRadius: 16,
+    backgroundColor: colors.card,
+  },
+  smallActionText: {
+    ...typography.small,
+    fontSize: 12,
+    color: colors.text,
   },
   footer: {
     paddingTop: spacing.md,

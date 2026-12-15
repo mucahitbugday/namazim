@@ -20,6 +20,8 @@ import {
   SideMenuItem,
   TrackerCard,
   PrayedPromptSheet,
+  AppUpdateSheet,
+  RateAppSheet,
 } from '../../components';
 import { Translations } from '../../i18n';
 import { useLocation } from '../../hooks/useLocation';
@@ -27,6 +29,7 @@ import { useNotificationScheduler } from '../../hooks/useNotificationScheduler';
 import { usePrayerState } from '../../hooks/usePrayerState';
 import { usePrayerTracker } from '../../hooks/useDayLog';
 import { usePrayedPrompt } from '../../hooks/usePrayedPrompt';
+import { useAppUpdate, useRatePrompt } from '../../hooks/useAppPrompts';
 import { arcProgress } from '../../components/PrayerHero/scenes';
 import {
   eventName,
@@ -102,7 +105,7 @@ function PrayerTimesView({ location, locations }: PrayerTimesViewProps) {
   const { status } = locations;
   const { height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
-  const { t, settings, togglePrayerNotification } = useSettings();
+  const { t, language, settings, togglePrayerNotification } = useSettings();
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [locationsOpen, setLocationsOpen] = useState(false);
   const [monthlyOpen, setMonthlyOpen] = useState(false);
@@ -123,8 +126,13 @@ function PrayerTimesView({ location, locations }: PrayerTimesViewProps) {
   } = usePrayerState(location);
   const notifications = useNotificationScheduler(location);
   const prayed = usePrayedPrompt({ current, phase, currentStartedAt });
+  const appUpdate = useAppUpdate(language);
+  const rate = useRatePrompt();
+  const updateShown =
+    appUpdate.offer !== null && appUpdate.offer.kind !== 'none';
   // Başka bir panel ya da ekran açıkken soru beklemede kalır
   const otherOverlayOpen =
+    updateShown ||
     settingsOpen ||
     locationsOpen ||
     monthlyOpen ||
@@ -312,6 +320,24 @@ function PrayerTimesView({ location, locations }: PrayerTimesViewProps) {
         prompt={otherOverlayOpen ? null : prayed.prompt}
         onAnswer={prayed.answer}
         onDismiss={prayed.dismiss}
+      />
+
+      {/* Önce güncelleme, sonra "kıldın mı?"; değerlendirme en son ve yalnızca
+          güncelleme kontrolü bitip gösterilecek bir şey yoksa sorulur */}
+      <AppUpdateSheet
+        offer={appUpdate.offer}
+        onUpdate={appUpdate.update}
+        onLater={appUpdate.later}
+      />
+
+      <RateAppSheet
+        visible={
+          rate.ask &&
+          appUpdate.offer !== null &&
+          !otherOverlayOpen &&
+          prayed.prompt === null
+        }
+        onAnswer={rate.answer}
       />
 
       <LocationSheet

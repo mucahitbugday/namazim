@@ -262,6 +262,36 @@ export const en: Translations = {
     guide: 'Prayer Guide',
     guideHint: 'Wudu, how to pray, surahs and supplications',
     version: version => `Version ${version}`,
+    share: 'Share',
+    shareHint: 'Recommend Namazım to your loved ones',
+    rate: 'Rate',
+    rateHint: 'Leave a review and rating on Google Play',
+  },
+  shareApp: {
+    title: 'Share Namazım',
+    message: url =>
+      `Prayer times, adhan notifications, prayer tracker, tasbih and an audio prayer guide in one app: Namazım\n${url}`,
+  },
+  appUpdate: {
+    title: 'A new version is ready',
+    requiredTitle: 'Update required',
+    available: version => `Namazım ${version} is on Google Play.`,
+    current: version => `Installed version: ${version}`,
+    required:
+      'This version is no longer supported. Please update to keep using the app.',
+    whatsNew: 'What’s new',
+    defaultNote: 'Bug fixes and improvements',
+    update: 'Update',
+    later: 'Later',
+  },
+  rateApp: {
+    title: 'Enjoying Namazım?',
+    question: 'Do you have a minute?',
+    message:
+      'Your review and rating help us improve the app and reach more people.',
+    rate: 'Rate now',
+    later: 'Later',
+    never: 'Don’t ask again',
   },
   tracker: {
     back: 'Back',

@@ -34,6 +34,14 @@ jest.mock('@react-native-firebase/firestore', () => ({
   setDoc: jest.fn(() => Promise.resolve()),
 }));
 
+// Güncelleme bilgisi: sunucuda değer yok (Firebase de ayarlı değil);
+// güncelleme testleri değerleri kendi içinde verir.
+jest.mock('@react-native-firebase/remote-config', () => ({
+  getRemoteConfig: jest.fn(() => ({})),
+  fetchAndActivate: jest.fn(() => Promise.resolve(true)),
+  getString: jest.fn(() => ''),
+}));
+
 // Namaz rehberi sesleri: dosyalar "telefonda yok" kabul edilir, indirme ve çalma
 // hemen başarılı olur. Ses testleri bu taklitleri kendi içinde değiştirebilir.
 jest.mock('@dr.pogodin/react-native-fs', () => ({

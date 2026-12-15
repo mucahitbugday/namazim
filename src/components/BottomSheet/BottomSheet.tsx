@@ -19,6 +19,8 @@ interface BottomSheetProps {
   title: string;
   closeLabel: string;
   children: ReactNode;
+  /** false: dışına dokunma, aşağı sürükleme ve geri tuşu paneli kapatmaz */
+  dismissible?: boolean;
 }
 
 const CLOSE_DISTANCE = 100;
@@ -30,6 +32,7 @@ export function BottomSheet({
   title,
   closeLabel,
   children,
+  dismissible = true,
 }: BottomSheetProps) {
   const { height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
@@ -38,6 +41,8 @@ export function BottomSheet({
   const drag = useRef(new Animated.Value(0)).current;
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
+  const dismissibleRef = useRef(dismissible);
+  dismissibleRef.current = dismissible;
 
   useEffect(() => {
     if (visible) {
@@ -61,7 +66,7 @@ export function BottomSheet({
   const panResponder = useRef(
     PanResponder.create({
       onMoveShouldSetPanResponder: (_, g) =>
-        g.dy > 6 && Math.abs(g.dy) > Math.abs(g.dx),
+        dismissibleRef.current && g.dy > 6 && Math.abs(g.dy) > Math.abs(g.dx),
       onPanResponderMove: (_, g) => drag.setValue(Math.max(0, g.dy)),
       onPanResponderRelease: (_, g) => {
         if (g.dy > CLOSE_DISTANCE || g.vy > 1) {
@@ -87,15 +92,17 @@ export function BottomSheet({
       transparent
       visible={mounted}
       animationType="none"
-      onRequestClose={onClose}
+      onRequestClose={dismissible ? onClose : () => {}}
     >
       <Animated.View style={[styles.backdrop, { opacity: backdropOpacity }]} />
-      <Pressable
-        style={StyleSheet.absoluteFill}
-        onPress={onClose}
-        accessibilityRole="button"
-        accessibilityLabel={closeLabel}
-      />
+      {dismissible && (
+        <Pressable
+          style={StyleSheet.absoluteFill}
+          onPress={onClose}
+          accessibilityRole="button"
+          accessibilityLabel={closeLabel}
+        />
+      )}
       <Animated.View
         style={[
           styles.sheet,

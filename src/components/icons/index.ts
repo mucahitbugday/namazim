@@ -11,3 +11,4 @@ export * from './MenuIcons';
 export * from './GoogleIcon';
 export * from './SettingsIcons';
 export * from './GuideIcons';
+export * from './AppIcons';

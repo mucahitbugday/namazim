@@ -6,6 +6,11 @@ import {
   SavedPlace,
   UserLocation,
 } from '../types';
+import {
+  parseRateState,
+  RatePromptState,
+  UpdateDismissal,
+} from '../utils/appPrompts';
 import { parseTesbihatGroups, TesbihatGroups } from '../utils/tesbihat';
 import { DayLog, parseDayLog } from '../utils/tracker';
 
@@ -18,6 +23,10 @@ const KEYS = {
   tesbihat: '@namazim/tesbihat',
   /** Bulut yedeğinin bu cihazda hangi kullanıcıyla eşleştiği (yedeğe girmez) */
   backupMeta: '@namazim/backupMeta',
+  /** Açılış sayısı ve "uygulamayı değerlendir" sorusunun durumu (yedeğe girmez) */
+  ratePrompt: '@namazim/ratePrompt',
+  /** "Daha sonra" denen güncelleme (yedeğe girmez) */
+  updateDismissal: '@namazim/updateDismissal',
 } as const;
 
 /** Gün kayıtlarının (namaz, oruç takibi) saklandığı anahtarlar */
@@ -150,12 +159,9 @@ export const storage = {
   saveSettings: (settings: AppSettings) => write(KEYS.settings, settings),
   loadPlaces: async () => parsePlaces(await readJson(KEYS.places)),
   savePlaces: (places: PlacesState) => write(KEYS.places, places),
-  loadDayLog: async <Id extends string>(
-    kind: DayLogKind,
-    ids: readonly Id[],
-  ) => parseDayLog(await readJson(DAY_LOG_KEYS[kind]), ids),
-  saveDayLog: (kind: DayLogKind, log: DayLog) =>
-    write(DAY_LOG_KEYS[kind], log),
+  loadDayLog: async <Id extends string>(kind: DayLogKind, ids: readonly Id[]) =>
+    parseDayLog(await readJson(DAY_LOG_KEYS[kind]), ids),
+  saveDayLog: (kind: DayLogKind, log: DayLog) => write(DAY_LOG_KEYS[kind], log),
   loadPrayedPrompt: async () => {
     const value = await readJson(KEYS.prayedPrompt);
     return typeof value === 'string' ? value : null;
@@ -168,6 +174,16 @@ export const storage = {
     return isBackupMeta(value) ? value : null;
   },
   saveBackupMeta: (meta: BackupMeta) => write(KEYS.backupMeta, meta),
+  loadRatePrompt: async () => parseRateState(await readJson(KEYS.ratePrompt)),
+  saveRatePrompt: (state: RatePromptState) => write(KEYS.ratePrompt, state),
+  loadUpdateDismissal: async (): Promise<UpdateDismissal | null> => {
+    const v = (await readJson(KEYS.updateDismissal)) as UpdateDismissal | null;
+    return v && typeof v.version === 'string' && Number.isFinite(v.at)
+      ? { version: v.version, at: v.at }
+      : null;
+  },
+  saveUpdateDismissal: (dismissal: UpdateDismissal) =>
+    write(KEYS.updateDismissal, dismissal),
   /** Yedeğe giren bir kayıt değiştiğinde çağrılır; aboneliği bitiren fonksiyon döner */
   onBackedUpDataChange: (listener: () => void) => {
     backupListeners.add(listener);

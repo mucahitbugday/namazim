@@ -122,6 +122,36 @@ export interface Translations {
     guide: string;
     guideHint: string;
     version: (version: string) => string;
+    /** Menünün en altındaki küçük butonlar */
+    share: string;
+    shareHint: string;
+    rate: string;
+    rateHint: string;
+  };
+  /** Sistem paylaşım menüsüne giden metin */
+  shareApp: {
+    title: string;
+    message: (url: string) => string;
+  };
+  appUpdate: {
+    title: string;
+    requiredTitle: string;
+    available: (version: string) => string;
+    current: (version: string) => string;
+    required: string;
+    whatsNew: string;
+    /** Sunucuda yenilik notu yoksa */
+    defaultNote: string;
+    update: string;
+    later: string;
+  };
+  rateApp: {
+    title: string;
+    question: string;
+    message: string;
+    rate: string;
+    later: string;
+    never: string;
   };
   tracker: {
     back: string;
