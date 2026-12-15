@@ -69,6 +69,16 @@ export interface Translations {
     testNotification: string;
     testNotificationHint: string;
     testNotificationSent: string;
+    back: string;
+    accountSection: string;
+    guest: string;
+    guestHint: string;
+    signInWithGoogle: string;
+    signingIn: string;
+    signedInAs: string;
+    signOut: string;
+    signInFailed: string;
+    playServicesMissing: string;
   };
   notifications: {
     channelPrayer: string;
@@ -108,7 +118,7 @@ export interface Translations {
     tesbihat: string;
     tesbihatHint: string;
     fasting: string;
-    fastingHint: string;
+    fastingHint: string;
     version: (version: string) => string;
   };
   tracker: {
@@ -190,5 +200,27 @@ export interface Translations {
     reminderToggle: string;
     reminderHint: string;
     notificationBody: string;
+  };
+  backup: {
+    title: string;
+    notConfigured: string;
+    connecting: string;
+    syncing: string;
+    lastBackup: (time: string) => string;
+    never: string;
+    failed: string;
+    awaitingChoice: string;
+    backupNow: string;
+    restore: string;
+    restoreConfirmTitle: string;
+    restoreConfirmMessage: string;
+    cancel: string;
+    restoreAction: string;
+    restored: string;
+    noBackup: string;
+    restoreFailed: string;
+    foundTitle: string;
+    foundMessage: (time: string) => string;
+    keepLocal: string;
   };
 }

@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "790376979926",
+    "project_id": "namazim-302d4",
+    "storage_bucket": "namazim-302d4.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:790376979926:android:4993e61bb3f3580e439877",
+        "android_client_info": {
+          "package_name": "com.kunduzsoft.namazim"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "790376979926-2m0n7o7ulsd91e10i4p69qi8688kgan8.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.kunduzsoft.namazim",
+            "certificate_hash": "a70497b26e289e963976c2a079e04e6148015434"
+          }
+        },
+        {
+          "client_id": "790376979926-uauu04dnqpda0korrgekb5qn6fle6pme.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDNuKwY2T3-RLXe2v-uRPhOIf8gvkcMUIE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "790376979926-uauu04dnqpda0korrgekb5qn6fle6pme.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

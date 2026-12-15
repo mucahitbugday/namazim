@@ -16,6 +16,8 @@ const KEYS = {
   /** "Namazını kıldın mı?" sorusunun en son cevaplandığı vakit */
   prayedPrompt: '@namazim/prayedPrompt',
   tesbihat: '@namazim/tesbihat',
+  /** Bulut yedeğinin bu cihazda hangi kullanıcıyla eşleştiği (yedeğe girmez) */
+  backupMeta: '@namazim/backupMeta',
 } as const;
 
 /** Gün kayıtlarının (namaz, oruç takibi) saklandığı anahtarlar */
@@ -24,6 +26,25 @@ export const DAY_LOG_KEYS = {
   fasting: '@namazim/fasting',
 } as const;
 export type DayLogKind = keyof typeof DAY_LOG_KEYS;
+
+/** Bulut yedeğine giren kayıtlar; bunlar değişince yedekleme tetiklenir */
+const BACKED_UP_KEYS: ReadonlySet<string> = new Set([
+  KEYS.settings,
+  KEYS.places,
+  KEYS.tesbihat,
+  DAY_LOG_KEYS.prayers,
+  DAY_LOG_KEYS.fasting,
+]);
+
+/** Bu cihazdaki yedekleme durumu */
+export interface BackupMeta {
+  /** Yerel verilerin en son eşleştiği Firebase kullanıcısı */
+  userId: string;
+  /** Son başarılı yedeğin zamanı (ISO 8601) */
+  lastBackupAt: string | null;
+}
+
+const backupListeners = new Set<() => void>();
 
 async function readJson(key: string): Promise<unknown> {
   try {
@@ -39,8 +60,22 @@ async function write(key: string, value: unknown): Promise<void> {
     await AsyncStorage.setItem(key, JSON.stringify(value));
   } catch {
     // Kaydetme hatası uygulamayı durdurmamalı
+    return;
+  }
+  if (BACKED_UP_KEYS.has(key)) {
+    backupListeners.forEach(listener => listener());
   }
 }
+
+const isBackupMeta = (v: unknown): v is BackupMeta => {
+  const m = v as BackupMeta;
+  return (
+    typeof m === 'object' &&
+    m !== null &&
+    typeof m.userId === 'string' &&
+    (m.lastBackupAt === null || typeof m.lastBackupAt === 'string')
+  );
+};
 
 const isLocation = (v: unknown): v is UserLocation => {
   const l = v as UserLocation;
@@ -68,7 +103,7 @@ const isPlace = (v: unknown): v is SavedPlace => {
 };
 
 /** Bozuk kayıtları ayıklar; seçili konum silinmişse bulunulan konuma döner */
-function parsePlaces(v: unknown): PlacesState {
+export function parsePlaces(v: unknown): PlacesState {
   const raw = (
     typeof v === 'object' && v !== null ? v : {}
   ) as Partial<PlacesState>;
@@ -82,7 +117,7 @@ function parsePlaces(v: unknown): PlacesState {
 }
 
 /** Eksik/eski alanları varsayılanlarla tamamlar (sürüm geçişlerine dayanıklı) */
-function mergeSettings(v: unknown): AppSettings | null {
+export function mergeSettings(v: unknown): AppSettings | null {
   if (typeof v !== 'object' || v === null) {
     return null;
   }
@@ -128,4 +163,16 @@ export const storage = {
   savePrayedPrompt: (id: string) => write(KEYS.prayedPrompt, id),
   loadTesbihat: async () => parseTesbihatGroups(await readJson(KEYS.tesbihat)),
   saveTesbihat: (groups: TesbihatGroups) => write(KEYS.tesbihat, groups),
+  loadBackupMeta: async () => {
+    const value = await readJson(KEYS.backupMeta);
+    return isBackupMeta(value) ? value : null;
+  },
+  saveBackupMeta: (meta: BackupMeta) => write(KEYS.backupMeta, meta),
+  /** Yedeğe giren bir kayıt değiştiğinde çağrılır; aboneliği bitiren fonksiyon döner */
+  onBackedUpDataChange: (listener: () => void) => {
+    backupListeners.add(listener);
+    return () => {
+      backupListeners.delete(listener);
+    };
+  },
 };

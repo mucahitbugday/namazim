@@ -1,0 +1,11 @@
+rules_version = '2';
+
+// Namazım bulut yedeği: her kullanıcı yalnızca kendi tek yedek belgesini
+// (userBackups/{userId}) okuyup yazabilir.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /userBackups/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+  }
+}

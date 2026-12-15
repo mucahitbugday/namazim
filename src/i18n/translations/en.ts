@@ -182,6 +182,18 @@ export const en: Translations = {
     testNotification: 'Send test notification',
     testNotificationHint: 'See how notifications look on your phone.',
     testNotificationSent: 'Test notification sent',
+    back: 'Back',
+    accountSection: 'Account',
+    guest: 'Guest user',
+    guestHint:
+      'You can use every feature without signing in; your data stays on this device. Sign in with Google to also back it up to the cloud.',
+    signInWithGoogle: 'Sign in with Google',
+    signingIn: 'Signing in…',
+    signedInAs: 'Signed in with Google',
+    signOut: 'Sign out',
+    signInFailed: 'Sign-in failed. Please try again.',
+    playServicesMissing:
+      'Google Play Services is required to sign in with Google.',
   },
   notifications: {
     channelPrayer: 'Prayer times',
@@ -372,5 +384,29 @@ export const en: Translations = {
     reminderToggle: 'Religious day reminders',
     reminderHint: 'You are reminded the evening before holy nights and Eids.',
     notificationBody: 'May it be blessed for you and your loved ones.',
+  },
+  backup: {
+    title: 'Cloud backup',
+    notConfigured: 'Cloud backup is not set up yet.',
+    connecting: 'Connecting to cloud backup…',
+    syncing: 'Backing up…',
+    lastBackup: time => `Last backup: ${time}`,
+    never: 'No backup yet',
+    failed: 'Backup failed. It will be retried on the next change.',
+    awaitingChoice: 'Waiting for your choice about the cloud backup.',
+    backupNow: 'Back up now',
+    restore: 'Restore from cloud',
+    restoreConfirmTitle: 'Restore the backup?',
+    restoreConfirmMessage:
+      'Settings, places, prayer and fasting tracking and tesbihat on this device will be replaced with the cloud backup.',
+    cancel: 'Cancel',
+    restoreAction: 'Restore',
+    restored: 'Backup restored.',
+    noBackup: 'No backup found in the cloud.',
+    restoreFailed: 'The backup could not be restored. Please try again.',
+    foundTitle: 'Cloud backup found',
+    foundMessage: time =>
+      `Your account has a backup from ${time}. Restore it, or keep the data on this device?`,
+    keepLocal: 'Keep this device’s data',
   },
 };

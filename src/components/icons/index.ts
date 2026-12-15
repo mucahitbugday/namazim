@@ -8,3 +8,5 @@ export * from './ChevronIcon';
 export * from './CrescentIcon';
 export * from './PlaceIcons';
 export * from './MenuIcons';
+export * from './GoogleIcon';
+export * from './SettingsIcons';

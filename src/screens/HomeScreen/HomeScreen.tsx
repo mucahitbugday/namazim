@@ -16,7 +16,6 @@ import {
   ReligiousDayBanner,
   ReligiousDaySheet,
   SelectedReligiousEvent,
-  SettingsSheet,
   SideMenu,
   SideMenuItem,
   TrackerCard,
@@ -47,6 +46,7 @@ import { MonthlyScreen } from '../MonthlyScreen';
 import { TesbihatScreen } from '../TesbihatScreen';
 import { FastingScreen } from '../FastingScreen';
 import { TrackerScreen } from '../TrackerScreen';
+import { SettingsScreen } from '../SettingsScreen';
 import {
   formatClock,
   formatCountdown,
@@ -320,7 +320,7 @@ function PrayerTimesView({ location, locations }: PrayerTimesViewProps) {
         onRemove={locations.removePlace}
       />
 
-      <SettingsSheet
+      <SettingsScreen
         visible={settingsOpen}
         onClose={() => setSettingsOpen(false)}
         notificationStatus={notifications.status}

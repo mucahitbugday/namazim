@@ -15,6 +15,16 @@ export interface DayLogState<Id extends string> {
   toggle: (key: string, id: Id) => void;
 }
 
+const resetters: Array<() => void> = [];
+
+/**
+ * Bellekteki gün kayıtlarını unutturur; bir sonraki kullanımda cihazdan
+ * yeniden okunur (ör. bulut yedeği geri yüklendikten sonra).
+ */
+export function reloadDayLogs() {
+  resetters.forEach(reset => reset());
+}
+
 /**
  * Cihazda saklanan bir gün kaydı için ortak depo. Aynı kaydı kullanan tüm
  * ekranlar (ör. ana ekrandaki kart ve takip ekranı) birlikte güncellenir.
@@ -25,6 +35,7 @@ function createDayLogStore<Id extends string>(
 ) {
   let log: DayLog<Id> | null = null;
   let loading = false;
+  let loadGeneration = 0;
   const listeners = new Set<() => void>();
   const emit = () => listeners.forEach(listener => listener());
 
@@ -41,12 +52,27 @@ function createDayLogStore<Id extends string>(
       return;
     }
     loading = true;
+    const generation = loadGeneration;
     storage.loadDayLog(kind, ids).then(saved => {
+      // Okuma sürerken kayıtlar sıfırlandıysa bu sonuç eskidir
+      if (generation !== loadGeneration) {
+        return;
+      }
       log = saved;
       loading = false;
       emit();
     });
   };
+
+  resetters.push(() => {
+    loadGeneration += 1;
+    log = null;
+    loading = false;
+    emit();
+    if (listeners.size > 0) {
+      ensureLoaded();
+    }
+  });
 
   return function useDayLog(): DayLogState<Id> {
     const current = useSyncExternalStore(subscribe, getSnapshot);
