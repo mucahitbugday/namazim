@@ -34,7 +34,7 @@ local.properties
 *.keystore
 !debug.keystore
 # Play Store yükleme anahtarı şifreleri (npm run key)
-android/keystore.properties
+# android/keystore.properties
 .kotlin/
 
 # node.js
